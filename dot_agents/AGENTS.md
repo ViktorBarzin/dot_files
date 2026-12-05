@@ -39,6 +39,7 @@ Ask first, only for actions outside the approved plan:
 - No untyped `any`, no lint or type suppressions, no refactoring beyond the request, no committed one-off scripts.
 - Someone else's API, sign-ins above all: budget every live call. Before a run, count the requests it makes; send one, read the answer, then choose the next. Build and debug against saved responses and fakes. A job makes one attempt per run and stops at the first 401, 403 or 429, then reports it. Why: a day of test sign-ins once got an account refused from our home IP.
 - Zero new spend. Free tiers only: no upgrades, billing, trials, paid APIs or paid cloud resources unless I approve that specific cost. If a task needs money, stop and quote the estimate.
+- A password I may need to use (a device login, an account, anything I type in) goes into my Vaultwarden the moment it exists, as well as Vault: `homelab vault put <host or domain> --from-kv secret/<path>#<key> --username U --uri URL`, then check it reads back. Infra-only secrets, such as tokens and API keys, stay in Vault alone.
 
 ### Memory
 
