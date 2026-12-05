@@ -72,10 +72,8 @@
 .config/systemd/user/default.target.wants/lobby-local.service
 {{ end }}
 
-# The Mac's LaunchAgents and its london-probe sources belong to the Mac alone.
+# The Mac's LaunchAgents belong to the Mac alone.
 {{ if ne .chezmoi.os "darwin" }}
 Library
 Library/**
-mac
-mac/**
 {{ end }}
