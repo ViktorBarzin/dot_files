@@ -142,16 +142,16 @@ A plan, spec or design starts from the plan template,
 `~/code/pages/assets/plan-template.md`). Each kind of change gets one fenced YAML block and one caption
 line; the renderer draws it and refuses a block that does not validate, naming
 it. A plan has no open questions: settle each one first, by investigation
-for a fact or by the grilling skill for a decision, and record the answer in
-a decision block; the renderer refuses a plan with an "Open questions"
-section. Keep as text only: the two-sentence why, the one-line why
-on each decision, and exact commands. Budget: about 600 words of prose outside
+for a fact or by the grilling skill for a decision, and write only the
+outcome into the plan. Do not list the settled decisions or the options not
+taken: no `decision` block, no `left_out`. The renderer refuses a plan with
+an "Open questions" section. Keep as text only: the two-sentence why and
+exact commands. Budget: about 600 words of prose outside
 the blocks; above that the publish prints a warning (it still publishes).
 
 | Block | For | Shape |
 |---|---|---|
-| ```` ```topology ```` | the system with the change on it | `nodes` (id, label, note, group, `state: new\|changed\|removed\|same`, `risk: high\|medium\|low`, `scope: out`), `edges` (from, to, label, state), `checks` (`node`, text, `status: passed\|failed\|open`), `left_out`; at most 12 nodes |
-| ```` ```decision ```` | a choice | question, options (name, note, one `chosen: true`), why; a list for several |
+| ```` ```topology ```` | the system with the change on it | `nodes` (id, label, note, group, `state: new\|changed\|removed\|same`, `risk: high\|medium\|low`, `scope: out`), `edges` (from, to, label, state), `checks` (`node`, text, `status: passed\|failed\|open`); at most 12 nodes |
 | ```` ```config ```` | settings that change | rows of key, where, old, new |
 | ```` ```numbers ```` | figures before and after | rows of label, before, after, `better: false` when it got worse |
 | ```` ```timeline ```` | order of work | steps of when, what, `rollback`, and one `ponr: true` |
