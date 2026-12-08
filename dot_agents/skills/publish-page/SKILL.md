@@ -30,20 +30,20 @@ absolute `/assets/...`.
 
 1. **Diagram check, before rendering:** a doc with architecture, data flow,
    sequencing, or timeline content is EXPECTED to carry at least one
-   ```` ```mermaid ```` fence (flowchart TD / sequence / gantt — they render
-   client-side, dark-mode aware + palette-themed, and natively on GitHub). Viktor
-   reviews on a PHONE: prefer portrait-friendly `flowchart TD` / sequence.
-   Trivial docs stay text-only.
+   ```` ```excalidraw ```` block (since 2026-12-08; Viktor is not a fan of
+   mermaid). The block format, vocabulary and palette are in the plan template
+   (see "Plans" below). A diagram opens full size on click, so it may be wider
+   than a phone. Trivial docs stay text-only.
 
 2. **Visual vocabulary** (the renderer supports these — lean on them):
    - **Callouts:** GitHub-native `> [!NOTE|TIP|IMPORTANT|WARNING|CAUTION]` →
      tinted boxes with an icon. Use for asides, risks, gotchas.
    - **Stat tiles:** a ```` ```stats ```` fence, one `value | label` per line →
      a row of number tiles. Use for key figures (costs, dates, counts).
-   - **Diagram type by content:** flowchart TD (process/architecture, phone-
-     friendly) · sequence (interactions over time) · gantt (timelines/phases) ·
-     state (state machines) · ER (data models). Tables render inline to ~8
-     columns; wider ones scroll.
+   - **Diagrams:** ```` ```excalidraw ```` for architecture, flows and steps
+     (step 1). Mermaid still renders for a sequence or gantt chart that
+     Excalidraw cannot draw well, but a new plan does not use it. Tables
+     render inline to ~8 columns; wider ones scroll.
 
 3. **Render:**
 
@@ -77,7 +77,8 @@ absolute `/assets/...`.
    has been closed` means the server's browser wedged, not that the page is
    broken: `sudo systemctl restart playwright-mcp@wizard` and retry (2026-09-12).
    Check the things that
-   silently break: mermaid fences actually rendering as diagrams, inline `<svg>`
+   silently break: excalidraw and mermaid blocks actually drawing (no "could
+   not be drawn" line), inline `<svg>`
    charts actually drawing rather than leaving a tall empty gap, tables not
    overflowing, stat tiles, and zero console errors. Kill the server after.
 
@@ -135,39 +136,35 @@ keeps its public link. Check a Bundle or HTML page by opening the file locally
 before publishing; `homelab pages preview` covers markdown only. `?raw` on a
 page URL shows it outside the frame (for printing).
 
-## Plans: blocks, not prose (since 2026-11-12)
+## Plans: Excalidraw diagrams, little prose (since 2026-12-08)
 
 A plan, spec or design starts from the plan template,
 `curl -s https://pages.viktorbarzin.me/assets/plan-template.md` (also
-`~/code/pages/assets/plan-template.md`). Each kind of change gets one fenced YAML block and one caption
-line; the renderer draws it and refuses a block that does not validate, naming
-it. A plan has no open questions: settle each one first, by investigation
-for a fact or by the grilling skill for a decision, and write only the
-outcome into the plan. Do not list the settled decisions or the options not
-taken: no `decision` block, no `left_out`. The renderer refuses a plan with
-an "Open questions" section. Keep as text only: the two-sentence why and
-exact commands. Budget: about 600 words of prose outside
-the blocks; above that the publish prints a warning (it still publishes).
+`~/code/pages/assets/plan-template.md`). Its shape: title, a two-sentence
+why, an optional collapsed summary, then one section per view (an h2, a
+one-line caption, one ```` ```excalidraw ```` block), compact tables only
+for a list of rules, flows or roles, and exact commands only in a plan
+someone executes. No "what changed" framing, no settled decisions, no
+options not taken, and no mermaid in a new plan.
 
-| Block | For | Shape |
-|---|---|---|
-| ```` ```topology ```` | the system with the change on it | `nodes` (id, label, note, group, `state: new\|changed\|removed\|same`, `risk: high\|medium\|low`, `scope: out`), `edges` (from, to, label, state), `checks` (`node`, text, `status: passed\|failed\|open`); at most 12 nodes |
-| ```` ```config ```` | settings that change | rows of key, where, old, new |
-| ```` ```numbers ```` | figures before and after | rows of label, before, after, `better: false` when it got worse |
-| ```` ```timeline ```` | order of work | steps of when, what, `rollback`, and one `ponr: true` |
+The ```` ```excalidraw ```` block is a JSON list of Excalidraw element
+skeletons (the `convertToExcalidrawElements` input). The renderer checks it
+and refuses a bad block by its number. An arrow with only `start` and `end`
+ids is routed side to side between the two shapes. The template's comment
+holds the vocabulary (box, zone, note, arrow, deny arrow) and the palette;
+use them so every page looks the same. Each diagram opens full size on click
+and offers a `.excalidraw` download to edit at draw.viktorbarzin.me.
 
-Write `node:` for a check, never `on:`: YAML reads a bare `on` as true.
+A plan has no open questions: settle each one first, by investigation for a
+fact or by the grilling skill for a decision, and write only the outcome.
+The renderer refuses a plan with an "Open questions" section. Budget: about
+150 words of prose outside captions, tables and headings; above that the
+publish prints a warning (it still publishes). Keep sentences to 25 words
+or fewer, in the active voice, with one word for one thing.
 
-Write the prose in ASD-STE100 Simplified Technical English (Issue 9, 2025),
-the standard for aircraft maintenance manuals: one topic per paragraph, at
-most 25 words in a description and 20 in an instruction, imperative
-instructions, active voice, simple tenses, one word for one thing, lists
-instead of long sentences. The template lists all the rules. The publish
-warns on each sentence over 25 words; fix them before you hand over the URL.
-
-In a topology, mark only real changes. The renderer draws unchanged parts
-as a grey background and each change as a solid block, so a picture where
-every part is "changed" says nothing.
+Old pages keep rendering: the YAML blocks (`topology`, `config`, `numbers`,
+`timeline`, `decision`) and mermaid still work, but the template no longer
+uses them.
 
 ## Lifetimes
 
