@@ -99,7 +99,7 @@ absolute `/assets/...`.
 
 6. **Hand over the URL** — part of the deliverable:
    `https://pages.viktorbarzin.me/<date>-<slug>.html` (index:
-   `https://pages.viktorbarzin.me/`). ~60s to appear (git-sync serves on push).
+   `https://pages.viktorbarzin.me/`). Up to ~5 min to appear (git-sync polls every 5 min).
    Owner-gated behind Authentik (per-user private). Old `plans.viktorbarzin.me/…`
    URLs 301-redirect here, so previously-shared links still resolve.
 
