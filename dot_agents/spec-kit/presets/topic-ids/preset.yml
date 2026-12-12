@@ -1,0 +1,15 @@
+schema_version: "1.0"
+preset:
+  id: topic-ids
+  name: topic.slug requirement IDs
+  version: "1.0.0"
+  description: Names functional requirements topic.slug, such as list.hides-done, instead of FR-001.
+requires:
+  speckit_version: ">=1.5.0"
+provides:
+  templates:
+    - type: template
+      name: spec-template
+      file: templates/functional-requirements.md
+      strategy: replace-section
+      selector: functional-requirements

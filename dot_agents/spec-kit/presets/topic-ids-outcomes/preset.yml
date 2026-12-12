@@ -1,0 +1,15 @@
+schema_version: "1.0"
+preset:
+  id: topic-ids-outcomes
+  name: outcome.slug success criteria IDs
+  version: "1.0.0"
+  description: Names measurable outcomes outcome.slug, such as outcome.no-data-loss, instead of SC-001.
+requires:
+  speckit_version: ">=1.5.0"
+provides:
+  templates:
+    - type: template
+      name: spec-template
+      file: templates/measurable-outcomes.md
+      strategy: replace-section
+      selector: measurable-outcomes
