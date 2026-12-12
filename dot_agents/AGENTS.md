@@ -56,7 +56,7 @@ New projects and new user-visible features are spec-driven with GitHub spec-kit,
 
 - Recall at the start of a task and before a non-obvious decision: `homelab memory recall "<topic>"`. Retry once with different nouns before concluding there's nothing.
 - Store when you learn it: my corrections (same turn), preferences, gotchas, decisions with their reason, negative findings. Bounded and self-contained (1,400 chars max).
-- A memory that contradicts reality gets `homelab memory update <id>`, or a new one with `--link supersedes:<id>`. Never delete.
+- A memory that contradicts reality gets `homelab memory update <id>`, or a new one with `--link supersedes:<id>`. 
 - Brief subagents with what you recalled and what you already ruled out; they inherit none of your context. Verify what they return before repeating it.
 
 ### Browsers
