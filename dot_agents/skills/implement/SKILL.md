@@ -1,7 +1,6 @@
 ---
 name: implement
 description: "Build a feature, fix a bug, or ship a spec or ticket. Worktree, a Workflow that reviews its own output until it is clean, and evidence a human can look at."
-disable-model-invocation: true
 ---
 
 # Implement

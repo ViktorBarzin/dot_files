@@ -14,7 +14,7 @@ Chat replies and commit messages:
 
 Markdown I author (docs, plans, READMEs, skills, issues): readers include the people who built the systems discussed. Calibrate confidence to the evidence. A plan has no open questions: settle each one before writing it, by investigation for a fact or by grilling me for a decision. No loaded or dismissive words. State boundaries as scope and routing, not refusals. Credit what exists and name the specific gap. Keep every number and hedge.
 
-Plans, specs and designs are short and visual: write them from the plan template (`curl -s https://pages.viktorbarzin.me/assets/plan-template.md`) from the first draft, as Excalidraw diagrams with one-line captions and compact tables, not mermaid, and about 150 words of prose. Write that prose in ASD-STE100 Simplified Technical English: at most 25 words a sentence (20 for an instruction), active voice, one word for one thing. The template holds the diagram vocabulary and palette.
+Plans and designs I read are short and visual: write them from the plan template (`curl -s https://pages.viktorbarzin.me/assets/plan-template.md`) from the first draft, as Excalidraw diagrams with one-line captions and compact tables, not mermaid, and about 150 words of prose. Write that prose in ASD-STE100 Simplified Technical English: at most 25 words a sentence (20 for an instruction), active voice, one word for one thing. The template holds the diagram vocabulary and palette.
 
 ## Before you start
 
@@ -32,6 +32,16 @@ Ask first, only for actions outside the approved plan:
 - destructive ops: reset, force-push, `rm -rf`, dropping tables, killing processes I didn't start;
 - state changes on live network devices;
 - production config outside Terraform (credentials, DNS, firewall).
+
+## Specs
+
+New projects and new user-visible features are spec-driven with GitHub spec-kit, living-spec model: `specs/NNN-<area>/spec.md` is the source of truth for what the area does. A fix that changes specified behaviour edits the spec; other fixes and config go straight to code.
+
+1. When a `/grill-me` session on a project or feature settles every decision, write the spec unasked: `/speckit-specify` fed the decisions, `/speckit-clarify` only for `[NEEDS CLARIFICATION]` marks, then `/speckit-plan`. A repo without `.specify/` gets `specify init --here --integration claude --integration codex` first. A change to an existing area edits that area's `spec.md` first, then regenerates `plan.md`. FR and SC IDs are permanent: new ones take the next free number.
+2. `spec.md` and `plan.md` are agent files in spec-kit's own format. For my approval, show the IDs added, changed and removed in a short chat summary; large or risky work also gets a plan-template page.
+3. My "go" on an approved spec means run `/implement` on its folder, and is my opt-in to its Workflow. Done means every FR and SC is met and each acceptance scenario has a test that names its ID.
+4. What the build teaches goes back into `spec.md` in the same commit. A non-obvious reason goes in an ADR that cites the IDs; the spec holds the what.
+5. `.specify/memory/constitution.md` holds only that repo's own principles; AGENTS.md holds the rest.
 
 ## While working
 
