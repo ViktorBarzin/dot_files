@@ -117,7 +117,7 @@ Everything an Artifact used to carry goes here instead, through
 | A slide deck | `doc.md` with front matter `deck: true` | one slide per `---` line; reveal.js; "PDF" link prints it |
 | A chart in a doc | a ```` ```chart ```` fence holding a Chart.js config (JSON with `type` and `data`) | a bad block fails the publish with a 400 |
 | One HTML page (a 3D viewer, an HTML deck, a free-form chart) | `homelab pages publish page.html` | scripts and CDNs work; vendored libs at `/assets/` (below) |
-| A page with its own images, models, data, clips | `homelab pages publish dir/` | a **Bundle**: `index.html` or `index.md` at the top, relative paths for the rest; 10 MiB per file, 25 MiB per publish |
+| A page with its own images, models, data, clips | `homelab pages publish dir/` | a **Bundle**: `index.html` or `index.md` at the top, relative paths for the rest; 25 MiB per file, 150 MiB and 2000 files per publish |
 | A link that opens without login | add `--public`, or `homelab pages share <page URL>` | prints `https://pages.viktorbarzin.me/p/<random>/`; `homelab pages unshare <page>` revokes it |
 
 Pages run in a sandboxed frame (infra ADR-0042): page scripts get no cookies,
