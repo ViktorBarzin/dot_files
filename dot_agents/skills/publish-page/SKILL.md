@@ -119,6 +119,7 @@ Everything an Artifact used to carry goes here instead, through
 | One HTML page (a 3D viewer, an HTML deck, a free-form chart) | `homelab pages publish page.html` | scripts and CDNs work; vendored libs at `/assets/` (below) |
 | A page with its own images, models, data, clips | `homelab pages publish dir/` | a **Bundle**: `index.html` or `index.md` at the top, relative paths for the rest; 25 MiB per file, 150 MiB and 2000 files per publish |
 | A link that opens without login | add `--public`, or `homelab pages share <page URL>` | prints `https://pages.viktorbarzin.me/p/<random>/`; `homelab pages unshare <page>` revokes it |
+| A key only you get on a public Bundle (time-locked content, an "open now" button) | `homelab pages publish dir/ --public --owner-secret key.txt` | UTF-8, up to 16 KiB; the page asks `parent.postMessage({type: "pages:owner"}, "*")` and gets `{type: "pages:owner", ok: true, secret}` only when its publisher, signed in, opens the public link; everyone else gets `{type: "pages:owner", ok: false}`. Republish without the flag to remove it |
 
 Pages run in a sandboxed frame (infra ADR-0042): page scripts get no cookies,
 no `localStorage`/`sessionStorage`/`IndexedDB` and no service worker, and a
@@ -176,4 +177,6 @@ design), `--expires 30d` for something short-lived. `homelab pages unpublish
 
 The URL is the DELIVERABLE — never hand over a screenshot or a rasterised page
 in its place. Looking at the page yourself is VERIFICATION, which is required
-(execution.md §4) and is a different thing. Secrets never belong in pages.
+(execution.md §4) and is a different thing. Secrets never belong in pages. The owner secret is
+the one exception: it lands in the private pages repo and its history, so
+use it for a page's own key, never a password or token.
