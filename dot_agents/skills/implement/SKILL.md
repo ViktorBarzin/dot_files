@@ -65,7 +65,7 @@ do {
   ])).flatMap(r => r.findings)
 
   open = findings.filter(f => f.severity === 'CRITICAL' || f.severity === 'MAJOR')
-} while (open.length && round < 5)
+} while (open.length && round < 3)
 
 return { round, open, nits: findings.filter(f => f.severity === 'NIT') }
 ```
@@ -85,9 +85,9 @@ output. A finding with no failure scenario is a NIT.
 Feed the open findings back to the implementers and review again. Exit when a
 round returns no CRITICAL and no MAJOR.
 
-**Cap at 5 rounds.** Still open after round 5: stop, land nothing, and report
+**Cap at 3 rounds.** Still open after round 3: stop, land nothing, and report
 what survived plus what each round changed. A loop that has not converged in
-five passes is disagreeing about intent, which is the user's call, not the
+three passes is disagreeing about intent, which is the user's call, not the
 agents'.
 
 On the final round the implementers fix the NITs that are a line or two. The
