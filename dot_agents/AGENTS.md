@@ -33,6 +33,8 @@ Ask first, only for actions outside the approved plan:
 - state changes on live network devices;
 - production config outside Terraform (credentials, DNS, firewall).
 
+Always ask first, even inside an approved plan: sending my personal details (name, phone, address, email, ID numbers) to any outside service, company or person, such as a sign-up form, an email or an API request. My name is Виктор Барзин (Viktor Barzin); copy it exactly.
+
 ## Specs
 
 New projects and new user-visible features are spec-driven with GitHub spec-kit, living-spec model: `specs/NNN-<area>/spec.md` is the source of truth for what the area does. A fix that changes specified behaviour edits the spec; other fixes and config go straight to code.
