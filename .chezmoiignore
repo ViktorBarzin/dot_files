@@ -77,3 +77,9 @@
 Library
 Library/**
 {{ end }}
+
+# The MCP server list and its sync state (2026-12-19): mcp.json holds MCP
+# tokens and is synced by infra's mcp_sync.py, never by this public repo.
+.agents/mcp.json
+.agents/.mcp-synced.json
+.agents/.mcp.lock
