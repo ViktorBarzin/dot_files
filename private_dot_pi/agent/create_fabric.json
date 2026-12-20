@@ -1,9 +1,13 @@
 {
-  "capture": {
-    "keepVisible": [
-      "fabric_exec",
-      "ask_user_question"
-    ]
+  "configVersion": 4,
+  "fullCodeMode": false,
+  "executor": {
+    "timeoutMs": 600000
   },
-  "configVersion": 4
+  "mesh": {
+    "peerNotices": false
+  },
+  "compaction": {
+    "engine": "pi"
+  }
 }

@@ -1,6 +1,10 @@
 {
   "packages": [
     "npm:pi-fabric",
-    "npm:@juicesharp/rpiv-ask-user-question"
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:pi-blackhole",
+    "npm:pi-subagents",
+    "npm:pi-web-access",
+    "git:github.com/michael-denyer/pstack-claude"
   ]
 }
