@@ -78,7 +78,7 @@ grep -c "<a phrase only this session used>" "$T"
 ```
 
 Not in a git repo → skip the git work in Phases 1–3; still run the memory
-step (Phase 3 step 8).
+step (Phase 3 step 10).
 
 ## Phase 1 — Triage (your judgment)
 
@@ -137,6 +137,7 @@ WRAP-UP DECISIONS
   Docs to update (staged with the commit): <paths + what changes | "none">
   Move out → /tmp/wrap-up-<date>/:
     <file>
+  Stop processes (by recorded PID / task id): <list | "none">   Unrecorded, left running: <list | "none">
   Clean leftovers: <worktree + branch | "none">   Report-only leftovers: <... | "none">
   Leave untracked (drift):
     <file>
@@ -159,21 +160,27 @@ leftovers you can't attribute. Then run Phase 3 to the end.
    refuses unmerged work — if it refuses, stop deleting and report instead;
    NEVER escalate to `-D`. Leftovers not attributable to this session stay
    untouched (report them).
-3. **Update docs** flagged by the Phase 1 docs sweep — project docs
+3. **Stop what this session started:** background shells and Monitors
+   (`TaskStop` with the id the launch returned), port-forwards, dev servers,
+   tunnels, watchers and temp databases, each by the PID or task id recorded
+   when it started. A process with no recorded handle stays running and goes
+   in the report: matching by port, process name or pattern can hit another
+   session's work on this shared box.
+4. **Update docs** flagged by the Phase 1 docs sweep — project docs
    (CONTEXT.md, ADR amendments, README, CLAUDE.md) and `infra/docs/` alike.
-4. **Update alerts** flagged by the alerts sweep, in Terraform like any other
+5. **Update alerts** flagged by the alerts sweep, in Terraform like any other
    infra change (applied by CI or `homelab tf apply`), and check them live.
-5. **Commit:** stage real files AND the updated docs by name, then commit.
+6. **Commit:** stage real files AND the updated docs by name, then commit.
    Include the standard `Co-Authored-By` trailer for the current model and a
    `Closes: <id>` trailer for each beads task the work finishes.
-6. **Push** (only if a remote exists): direct to `master` for personal repos;
+7. **Push** (only if a remote exists): direct to `master` for personal repos;
    follow the repo's PR flow for shared/corporate repos. **Never force-push
    master.** No remote → skip silently.
-7. **Wait for CI / deploy** if CI was detected — poll until it finishes, report
+8. **Wait for CI / deploy** if CI was detected — poll until it finishes, report
    pass/fail. A green local build is not the finish line.
-8. **Close beads** tasks tracked this session not already auto-closed by a
+9. **Close beads** tasks tracked this session not already auto-closed by a
    commit trailer: `bd close <id>`.
-9. **Extract learnings → memory.** Dispatch ONE foreground `general-purpose`
+10. **Extract learnings → memory.** Dispatch ONE foreground `general-purpose`
    subagent with the prompt below, substituting `<TRANSCRIPT>` with the path
    resolved in Phase 0.
 
@@ -254,7 +261,7 @@ stored.
 - **Writing learnings to local memory files** — everything goes through the
   `homelab memory` CLI (the claude-memory MCP is retired).
 - **Stopping before memory extraction** — finish through the memory step
-  (Phase 3 step 8); the memory sweep is part of every wrap-up.
+  (Phase 3 step 10); the memory sweep is part of every wrap-up.
 - **Forgetting the next session** — this skill does NOT write a continuation
   doc; if the next session needs context, store it with `homelab memory` or
   in the task's plan doc.

@@ -50,7 +50,7 @@ export const meta = {
 
 const plan = await agent(RESEARCH_BRIEF, { phase: 'Research', schema: PLAN_SCHEMA })
 
-let round = 0, findings = [], open = []
+let round = 0, findings = [], open = [], baseSize = 0
 do {
   round++
   await parallel(plan.partition.map(p => () =>
@@ -58,16 +58,21 @@ do {
 
   if (round === 1 && plan.filesTouched === 1 && plan.linesChanged < 20) break  // §4
 
+  const size = await diffLines()          // an agent runs `git diff --shortstat` in the worktree
+  if (round === 1) baseSize = size
+  else if (size > 2 * baseSize && size - baseSize > 200) break  // §3 growth stop
+
   findings = (await parallel([
     () => agent(CODE_REVIEW_BRIEF,      { label: 'review:code',      phase: 'Review', schema: FINDINGS }),
     () => agent(INTERFACE_REVIEW_BRIEF, { label: 'review:interface', phase: 'Review', schema: FINDINGS }),
     () => agent(BUG_REVIEW_BRIEF,       { label: 'review:bugs',      phase: 'Review', schema: FINDINGS }),
   ])).flatMap(r => r.findings)
 
-  open = findings.filter(f => f.severity === 'CRITICAL' || f.severity === 'MAJOR')
+  open = findings.filter(f => f.inScope && (f.severity === 'CRITICAL' || f.severity === 'MAJOR'))
 } while (open.length && round < 3)
 
-return { round, open, nits: findings.filter(f => f.severity === 'NIT') }
+return { round, open, nits: findings.filter(f => f.severity === 'NIT'),
+         outOfScope: findings.filter(f => !f.inScope) }
 ```
 
 ## 3. The review loop
@@ -82,8 +87,20 @@ Every finding carries a severity of **CRITICAL**, **MAJOR** or **NIT**, plus a
 file, a line, and a concrete failure scenario: inputs or state, then the wrong
 output. A finding with no failure scenario is a NIT.
 
-Feed the open findings back to the implementers and review again. Exit when a
-round returns no CRITICAL and no MAJOR.
+Every reviewer gets the user's original ask, and marks each finding **in
+scope** (the ask, or a defect the change itself introduced) or **out of
+scope** (a pre-existing issue, an extra feature, a refactor nobody asked
+for). Implementers act only on in-scope findings. Out-of-scope ones go in the
+summary as a list for the user, however severe.
+
+Feed the open in-scope findings back to the implementers and review again.
+Exit when a round returns no in-scope CRITICAL and no in-scope MAJOR.
+
+**Growth stop.** Record the diff size (`git diff --shortstat`, lines added
+plus removed) after round 1. A later round that more than doubles it, by more
+than 200 lines, is scope creep: stop, land nothing, and report the size per round and the findings that
+drove the growth. Reviewers acting on every finding is how a 581-line change
+grows into 61,000 lines.
 
 **Cap at 3 rounds.** Still open after round 3: stop, land nothing, and report
 what survived plus what each round changed. A loop that has not converged in
