@@ -41,7 +41,7 @@ New projects and new user-visible features are spec-driven with GitHub spec-kit:
 
 ## While working
 
-- Test first for code with testable behaviour. Terraform, config and docs are exempt.
+- Test first for code with testable behaviour: a test that fails before the change and passes after. It stays as a permanent test only when it guards a realistic regression the existing checks miss; otherwise delete it and put the before and after runs in the summary. The summary says "Tests kept:" with each kept test, or "none". Terraform, config and docs are exempt.
 - Repo instructions live in AGENTS.md, and CLAUDE.md is a symlink to it. Text only Claude Code uses goes in `.claude/rules/claude.md`. Never make CLAUDE.md an `@AGENTS.md` file: Claude drops that import when a session starts in a subfolder.
 - No untyped `any`, no lint or type suppressions, no refactoring beyond the request, no committed one-off scripts.
 - Change a third-party tool or skill only through what it offers for that: config, presets, override hooks. Never edit files it ships or generates, so an upgrade needs no patch carried forward.

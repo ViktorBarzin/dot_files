@@ -50,7 +50,7 @@ export const meta = {
 
 const plan = await agent(RESEARCH_BRIEF, { phase: 'Research', schema: PLAN_SCHEMA })
 
-let round = 0, findings = [], open = [], baseSize = 0
+let round = 0, findings = [], open = [], baseSize = 0, checkpoint = null
 do {
   round++
   await parallel(plan.partition.map(p => () =>
@@ -58,16 +58,17 @@ do {
 
   if (round === 1 && plan.filesTouched === 1 && plan.linesChanged < 20) break  // §4
 
-  const size = await diffLines()          // an agent runs `git diff --shortstat` in the worktree
+  // one small agent: `git add -A && git write-tree` (the checkpoint) and the diff size
+  const { size, tree } = await agent(MEASURE_BRIEF, { phase: 'Review', schema: MEASURE })
   if (round === 1) baseSize = size
   else if (size > 2 * baseSize && size - baseSize > 200) break  // §3 growth stop
 
-  findings = (await parallel([
-    () => agent(CODE_REVIEW_BRIEF,      { label: 'review:code',      phase: 'Review', schema: FINDINGS }),
-    () => agent(INTERFACE_REVIEW_BRIEF, { label: 'review:interface', phase: 'Review', schema: FINDINGS }),
-    () => agent(BUG_REVIEW_BRIEF,       { label: 'review:bugs',      phase: 'Review', schema: FINDINGS }),
-  ])).flatMap(r => r.findings)
+  const brief = round === 1 ? FULL_REVIEW : followUpReview(open, checkpoint)  // §3 rounds 2+
+  checkpoint = tree
+  const raw = (await parallel(REVIEWERS.map(r => () =>
+    agent(brief(r), { label: `review:${r}`, phase: 'Review', schema: FINDINGS })))).flatMap(x => x.findings)
 
+  findings = (await agent(triageBrief(raw), { label: 'triage', phase: 'Review', schema: FINDINGS })).findings
   open = findings.filter(f => f.inScope && (f.severity === 'CRITICAL' || f.severity === 'MAJOR'))
 } while (open.length && round < 3)
 
@@ -77,25 +78,45 @@ return { round, open, nits: findings.filter(f => f.severity === 'NIT'),
 
 ## 3. The review loop
 
-Three reviewers run in parallel against the diff, every round:
+Three reviewers run in parallel, `code`, `interface` and `bugs`:
 
 1. **Code.** Run the bundled `/code-review` skill. Correctness, reuse, simplification, efficiency.
 2. **Interface.** Whatever a human touches. A UI change: drive the real page and screenshot it. A CLI: the flags, help text, error messages, output shape. A library: the public API. Infra: what an operator sees when it breaks.
 3. **Bugs and improvements.** Edge cases, failure modes, data assumptions, concurrency, anything the first two missed.
 
-Every finding carries a severity of **CRITICAL**, **MAJOR** or **NIT**, plus a
-file, a line, and a concrete failure scenario: inputs or state, then the wrong
-output. A finding with no failure scenario is a NIT.
+Every brief carries the user's original ask and these rules:
 
-Every reviewer gets the user's original ask, and marks each finding **in
-scope** (the ask, or a defect the change itself introduced) or **out of
-scope** (a pre-existing issue, an extra feature, a refactor nobody asked
-for). Implementers act only on in-scope findings. Out-of-scope ones go in the
-summary as a list for the user, however severe; a CRITICAL or MAJOR one leads
-the summary.
+- Every finding has a severity of **CRITICAL**, **MAJOR** or **NIT**, plus a
+  file, a line, and a concrete failure scenario: inputs or state, then the
+  wrong output. A finding with no failure scenario is a NIT.
+- Flag code, guards and tests the change does not need, saying whether to
+  delete, trim or fold them. Favor the smallest fix.
+- Ask for a test only by naming the realistic regression it catches and why
+  the existing checks miss it.
 
-Feed the open in-scope findings back to the implementers and review again.
-Exit when a round returns no in-scope CRITICAL and no in-scope MAJOR.
+**Round 1** reviews the whole diff. **Rounds 2 and 3** are follow-ups: each
+reviewer gets its open findings with what the implementers fixed or disputed,
+plus the change since the previous round (`git add -A && git diff --cached
+<checkpoint tree>`), marks each old finding `resolved` or `still open`, and
+raises new findings only on that changed code; a serious bug it sees
+elsewhere goes in marked out of scope, for the summary. A fresh full review each round
+keeps finding new things and never converges; our runs went 20, 8, then 10
+open findings.
+
+**Triage** is one agent per round, holding the ask, every raw finding and the
+code. It checks each finding against the code and sets the final severity and
+scope:
+
+- Rare edge cases, hypothetical futures and a bare "add a test" are NITs
+  whatever their label.
+- **In scope** is the ask, or a defect the change itself introduced. **Out of
+  scope** is a pre-existing issue, an extra feature, or a refactor nobody
+  asked for.
+
+Implementers act only on in-scope CRITICAL and MAJOR findings. Out-of-scope
+ones go in the summary as a list for the user, however severe; a CRITICAL or
+MAJOR one leads the summary. Exit when a round leaves no in-scope CRITICAL and
+no in-scope MAJOR.
 
 **Growth stop.** Record the diff size (`git diff --shortstat`, lines added
 plus removed) after round 1. A later round whose diff is both more than

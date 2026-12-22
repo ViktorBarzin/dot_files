@@ -26,8 +26,8 @@ sentence and list every handle.
 | question | check |
 |---|---|
 | is work sitting outside commits? | `git -C <worktree> status --porcelain` prints nothing |
-| did the branch land? | `git cherry <master> <branch>` prints no `+` lines, and the branch has commits of its own |
-| was it fixed another way? | `git log <master> --since=<thread start> -- <files it touched>`, and the original symptom no longer reproduces |
+| did the branch land? | `git cherry <master> <branch>` prints no `+` lines; a branch with no commits of its own has nothing to land |
+| was it fixed another way? | `git log <master> --since=<thread start, else the branch's first commit> -- <files it touched>`, and the original symptom no longer reproduces |
 | is the issue closed? | read the issue (T3 `read_issue`, or the forge's CLI) |
 | is someone else on it? | `presence list`, and other threads on the same branch or topic |
 | does it still matter? | the problem the ask describes still exists in the live system |
@@ -41,7 +41,8 @@ Done when every handle from step 1 has an answer with its evidence.
   live, whatever the branch shows.
 - **Taken:** another session holds a claim or a newer thread owns it. Report
   who and stop; the user decides.
-- **Live:** everything else.
+- **Live:** everything else, including a borderline call. Dead needs clear
+  evidence.
 
 ## 4a. Dead: clear it out
 
@@ -56,9 +57,19 @@ Reply with one line: what the work was and why it is done, with the commit.
 
 ## 4b. Live: resume it
 
-Merge master into the worktree, rerun its tests, and fix what the merge broke.
-When the code it touches has since moved to another repo, the work resumes
-there.
+A clean merge does not prove the code still fits. First read master's
+changes since the branch split (`git log <merge-base>..<master> -- <paths it
+touches>`) for **drift**: an API, type or schema it uses changed, code it edits
+moved or was deleted, or landing it would bring back behaviour master removed
+or add a second way to do one thing. Then:
+
+- **No drift:** merge master into the worktree, rerun its tests, and fix what
+  the merge broke.
+- **Drift:** the goal still holds but this shape no longer fits. Leave the
+  branch as it is and make **Next** the smallest rewrite that fits master now.
+  When the code has moved to another repo, the rewrite happens there, and
+  the old worktree stays until it lands.
+
 Then reply with exactly four lines, plain words, no history:
 
 - **What:** the ask, in one sentence.
