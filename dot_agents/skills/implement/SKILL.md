@@ -91,16 +91,18 @@ Every reviewer gets the user's original ask, and marks each finding **in
 scope** (the ask, or a defect the change itself introduced) or **out of
 scope** (a pre-existing issue, an extra feature, a refactor nobody asked
 for). Implementers act only on in-scope findings. Out-of-scope ones go in the
-summary as a list for the user, however severe.
+summary as a list for the user, however severe; a CRITICAL or MAJOR one leads
+the summary.
 
 Feed the open in-scope findings back to the implementers and review again.
 Exit when a round returns no in-scope CRITICAL and no in-scope MAJOR.
 
 **Growth stop.** Record the diff size (`git diff --shortstat`, lines added
-plus removed) after round 1. A later round that more than doubles it, by more
-than 200 lines, is scope creep: stop, land nothing, and report the size per round and the findings that
-drove the growth. Reviewers acting on every finding is how a 581-line change
-grows into 61,000 lines.
+plus removed) after round 1. A later round whose diff is both more than
+double round 1's and more than 200 lines larger is scope creep: stop, land
+nothing, keep the worktree for the user's call, and report the size per round
+and the findings that drove the growth. Reviewers acting on every finding is
+how a 581-line change grows into 61,000 lines.
 
 **Cap at 3 rounds.** Still open after round 3: stop, land nothing, and report
 what survived plus what each round changed. A loop that has not converged in

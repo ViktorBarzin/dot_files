@@ -12,18 +12,21 @@ sat.
 
 ## 1. Name the work
 
-From the thread itself: the ask, the repo, the worktree and branch
+From the thread itself, or with no thread from the branch's commits and
+`homelab memory recall "<topic>"`: the ask, the repo, the worktree and branch
 (`git worktree list`, branches named `<os-user>/<topic>`), and every issue,
 PR, page or presence claim it mentions. Done when you can state the ask in one
 sentence and list every handle.
 
 ## 2. Check each handle against live state
 
-`git fetch` first, then:
+`git fetch` first; below, `<master>` is the remote's master, such as
+`forgejo/master`, never the local branch. Then:
 
 | question | check |
 |---|---|
-| did the branch land? | `git branch -r --contains <branch-tip>` lists the remote master, or `git cherry <master> <branch>` prints no `+` lines |
+| is work sitting outside commits? | `git -C <worktree> status --porcelain` prints nothing |
+| did the branch land? | `git cherry <master> <branch>` prints no `+` lines, and the branch has commits of its own |
 | was it fixed another way? | `git log <master> --since=<thread start> -- <files it touched>`, and the original symptom no longer reproduces |
 | is the issue closed? | read the issue (T3 `read_issue`, or the forge's CLI) |
 | is someone else on it? | `presence list`, and other threads on the same branch or topic |
@@ -33,7 +36,9 @@ Done when every handle from step 1 has an answer with its evidence.
 
 ## 3. Decide
 
-- **Dead:** the branch landed, master already fixed it, or the problem is gone.
+- **Dead:** the worktree is clean, and the branch landed, master already
+  fixed it, or the problem is gone. Uncommitted or untracked files make it
+  live, whatever the branch shows.
 - **Taken:** another session holds a claim or a newer thread owns it. Report
   who and stop; the user decides.
 - **Live:** everything else.
@@ -52,6 +57,8 @@ Reply with one line: what the work was and why it is done, with the commit.
 ## 4b. Live: resume it
 
 Merge master into the worktree, rerun its tests, and fix what the merge broke.
+When the code it touches has since moved to another repo, the work resumes
+there.
 Then reply with exactly four lines, plain words, no history:
 
 - **What:** the ask, in one sentence.

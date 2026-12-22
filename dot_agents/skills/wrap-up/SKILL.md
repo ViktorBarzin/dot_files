@@ -232,7 +232,7 @@ NOT fall back to local `.md` files (CLAUDE.md mandatory rule).
 ## Phase 4 — Final report
 
 Two-three sentences: what was committed + pushed, CI result, docs and alerts updated,
-what moved out / leftovers cleaned or reported, and the memories the subagent
+what moved out / leftovers cleaned or reported, processes stopped or left running, and the memories the subagent
 stored.
 
 ## Common mistakes
