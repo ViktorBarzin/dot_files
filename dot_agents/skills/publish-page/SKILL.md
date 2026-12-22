@@ -1,6 +1,6 @@
 ---
 name: publish-page
-description: Publish a finalized plan, spec or design doc as a page at pages.viktorbarzin.me, or re-publish one that changed. Use when a substantive design doc is final, a grilling session ends in one, or Viktor asks to publish a doc.
+description: Write and publish plans, specs and design docs as pages at pages.viktorbarzin.me, or re-publish one that changed. Use from the first draft of any plan or design Viktor will read, when a substantive design doc is final, when a grilling session ends in one, or when Viktor asks to publish a doc.
 argument-hint: "<path/to/doc.md> [draft|approved|executing|done]"
 ---
 
@@ -160,8 +160,9 @@ A plan has no open questions: settle each one first, by investigation for a
 fact or by the grilling skill for a decision, and write only the outcome.
 The renderer refuses a plan with an "Open questions" section. Budget: about
 150 words of prose outside captions, tables and headings; above that the
-publish prints a warning (it still publishes). Keep sentences to 25 words
-or fewer, in the active voice, with one word for one thing.
+publish prints a warning (it still publishes). Write that prose in ASD-STE100
+Simplified Technical English: at most 25 words a sentence (20 for an
+instruction), active voice, one word for one thing.
 
 Old pages keep rendering: the YAML blocks (`topology`, `config`, `numbers`,
 `timeline`, `decision`) and mermaid still work, but the template no longer

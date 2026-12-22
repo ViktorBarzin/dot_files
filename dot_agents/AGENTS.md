@@ -14,7 +14,7 @@ Chat replies and commit messages:
 
 Markdown I author (docs, plans, READMEs, skills, issues): readers include the people who built the systems discussed. Calibrate confidence to the evidence. A plan has no open questions: settle each one before writing it, by investigation for a fact or by grilling me for a decision. No loaded or dismissive words. State boundaries as scope and routing, not refusals. Credit what exists and name the specific gap. Keep every number and hedge.
 
-Plans and designs I read are short and visual: write them from the plan template (`curl -s https://pages.viktorbarzin.me/assets/plan-template.md`) from the first draft, as Excalidraw diagrams with one-line captions and compact tables, not mermaid, and about 150 words of prose. Write that prose in ASD-STE100 Simplified Technical English: at most 25 words a sentence (20 for an instruction), active voice, one word for one thing. The template holds the diagram vocabulary and palette.
+Plans and designs I read follow the publish-page skill from the first draft: plan template, Excalidraw diagrams, about 150 words of Simplified Technical English.
 
 ## Before you start
 
@@ -23,7 +23,7 @@ Plans and designs I read are short and visual: write them from the plan template
 - Finance questions (net worth, FIRE, retirement, pension, tax, investments, Plans) start with the `wealth` CLI; `homelab how` routes there. When it cannot answer, have a subagent add the missing command or action in `~/code/wealth`, tested and deployed, then answer with it. That build needs no confirmation from me.
 - Small or clear work: just do it. Large or risky work (several services, data migrations, production blast radius, architecture): plan first, grill me on the open decisions through AskUserQuestion, and for the riskiest send two blind challenger subagents to disprove the plan. Surface their dissent; I decide.
 - Once a plan is approved, execute it end to end without asking again.
-- Council members: three Claude Opus 5.5 delegates at high effort, each in a fresh context. I use only Opus, so do not report the missing providers.
+- Council members: three delegates on the newest Claude Opus at high effort, each in a fresh context. I use only Opus, so do not report the missing providers.
 - pstack is a Claude Code plugin with its startup hook off: poteto-mode runs only when I ask for it, and other pstack skills load when they fit. Every pstack model role is Opus:
 
 @~/.claude/pstack-models.md
@@ -37,17 +37,12 @@ Always ask first, even inside an approved plan: sending my personal details (nam
 
 ## Specs
 
-New projects and new user-visible features are spec-driven with GitHub spec-kit, living-spec model: `specs/NNN-<area>/spec.md` is the source of truth for what the area does. A fix that changes specified behaviour edits the spec; other fixes and config go straight to code.
-
-1. When a `/grill-me` session on a project or feature settles every decision, write the spec unasked: `/speckit-specify` fed the decisions, `/speckit-clarify` only for `[NEEDS CLARIFICATION]` marks, then `/speckit-plan`. A repo without `.specify/` gets `specify init --here --force --non-interactive --integration claude`, `specify integration install codex`, then `specify preset add --dev` for each folder in `~/.agents/spec-kit/presets/` first. A change to an existing area edits that area's `spec.md` first, then regenerates `plan.md`. Requirement and outcome IDs are `topic.slug`, such as `list.hides-done`, so the ID alone says what the rule is about; the `topic-ids` presets set this by replacing two sections of spec-kit's template. IDs are permanent: a rewording keeps the ID, a change of meaning gets a new one.
-2. `spec.md` and `plan.md` are agent files in spec-kit's own format. For my approval, show the IDs added, changed and removed in a short chat summary; large or risky work also gets a plan-template page.
-3. My "go" on an approved spec means run `/implement` on its folder, and is my opt-in to its Workflow. Done means every requirement and outcome is met and each acceptance scenario has a test that names its ID.
-4. What the build teaches goes back into `spec.md` in the same commit. A non-obvious reason goes in an ADR that cites the IDs; the spec holds the what.
-5. `.specify/memory/constitution.md` holds only that repo's own principles; AGENTS.md holds the rest.
+New projects and new user-visible features are spec-driven with GitHub spec-kit: `specs/NNN-<area>/spec.md` is the source of truth for what the area does. When a `/grill-me` session settles every decision, when I say "go" on an approved spec, or before a fix changes specified behaviour, follow the `spec-flow` skill.
 
 ## While working
 
 - Test first for code with testable behaviour. Terraform, config and docs are exempt.
+- Repo instructions live in AGENTS.md, and CLAUDE.md is a symlink to it. Text only Claude Code uses goes in `.claude/rules/claude.md`. Never make CLAUDE.md an `@AGENTS.md` file: Claude drops that import when a session starts in a subfolder.
 - No untyped `any`, no lint or type suppressions, no refactoring beyond the request, no committed one-off scripts.
 - Change a third-party tool or skill only through what it offers for that: config, presets, override hooks. Never edit files it ships or generates, so an upgrade needs no patch carried forward.
 - Someone else's API, sign-ins above all: budget every live call. Before a run, count the requests it makes; send one, read the answer, then choose the next. Build and debug against saved responses and fakes. A job makes one attempt per run and stops at the first 401, 403 or 429, then reports it. Why: a day of test sign-ins once got an account refused from our home IP.
@@ -82,7 +77,7 @@ Exercise the change through the interface a person would use, and say what you s
 
 If you can't verify, say what you checked, what you didn't, and what would settle it, in the same breath as the claim.
 
-Finish the task. No TODOs or follow-ups unless I agreed to them; if scope balloons, ask whether to do it all or cut it.
+Don't end a turn by announcing the next step or offering to continue. Do it. Stop only for a decision of mine or a wall. No TODOs or follow-ups unless I agreed to them; if scope balloons, ask whether to do it all or cut it.
 
 Once the core work is done, run the wrap-up skill yourself before your final reply, without being asked: land the work, update stale docs and alerts, store what you learned in memory, clean leftovers. I should be able to close the thread after your last message and lose nothing. Skip it only for read-only questions and one-line trivial fixes.
 
