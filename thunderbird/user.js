@@ -1,5 +1,5 @@
 // Thunderbird look for Viktor's Mac: close to Apple Mail.
-// Built-in prefs only, no userChrome.css or add-ons.
+// Built-in prefs, plus the two the Modern Cards look needs (README.md).
 // Apply once: copy these lines into the profile's prefs.js while Thunderbird
 // is closed (or drop this file in as user.js, start Thunderbird once, then
 // delete user.js), so later changes made in Settings stick.
@@ -19,8 +19,9 @@ user_pref("mail.pane_config.dynamic", 2);
 // Message list as cards. 0=cards 1=table.
 user_pref("mail.threadpane.listview", 0);
 
-// Conversations, newest first: threaded view, sort by date, descending.
-user_pref("mailnews.default_view_flags", 1);
+// Conversations, newest first, in Today/Yesterday/Last week groups:
+// threaded view grouped by the sort (97), sort by date, descending.
+user_pref("mailnews.default_view_flags", 97);
 user_pref("mailnews.default_sort_type", 18);
 user_pref("mailnews.default_sort_order", 2);
 
@@ -30,3 +31,6 @@ user_pref("mail.addressDisplayFormat", 2);
 
 // No Thunderbird welcome or donation page in the reading pane at start.
 user_pref("mailnews.start_page.enabled", false);
+
+// Let Thunderbird load chrome/userChrome.css (Modern Cards style, README.md).
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);

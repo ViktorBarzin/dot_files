@@ -1,7 +1,8 @@
 # Thunderbird
 
-Settings for Thunderbird on the Mac, so it looks close to Apple Mail. Thunderbird's
-own settings plus one add-on for message previews; no custom CSS.
+Settings for Thunderbird on the Mac: a flat, modern message list, plus
+calendars, to-do lists and contacts from Nextcloud. Thunderbird's own settings,
+one add-on and its `userChrome.css`.
 
 ## What it sets
 
@@ -10,10 +11,11 @@ own settings plus one add-on for message previews; no custom CSS.
 | Theme | Follows macOS |
 | Text | 13px, normal spacing |
 | Layout | Folders, message list, reading pane |
-| Message list | Cards, grouped into conversations, newest first |
+| Message list | Flat cards, conversations, newest first, in Today/Yesterday groups |
 | Folder list | Unified folders for all accounts at the top, then each account, collapsed |
-| Senders | Name only |
-| Previews | First line of each message on the card's third row (add-on below) |
+| Senders | Name only, with a picture from the address book or initials |
+| Previews | First lines of each message on the card (add-on below) |
+| Calendar, tasks, contacts | Nextcloud only (section below) |
 | Clutter | Spaces toolbar, start page and Today pane hidden in the mail view |
 
 `user.js` holds the prefs. The folder list and the spaces toolbar are window
@@ -36,19 +38,60 @@ The same result by hand: in the folder list's "..." menu, Folder Modes > Unified
 View > Toolbars > untick Spaces Toolbar; Settings > General > Language &
 Appearance for the font size and density.
 
-## Message previews add-on
+## Modern Cards add-on
 
-Thunderbird 162 has no setting for body previews in the message list, so the
-cards' third row comes from
-[Message Excerpts for Thunderbird](https://github.com/michael-markl/message-excerpts-for-thunderbird)
-0.2.0 (sha256 `66581cc753837e53ea5fdf154251d5f3630c3cf745ed45d9ed14df905c79d0cf`). It is not on addons.thunderbird.net
-because it uses an Experiment API, which gives it full access to Thunderbird.
-Version 0.2.0 makes no network calls and reads message text through
-`messages.listInlineTextParts`. Quick Peek, the listed alternative, only shows
-hover popups in 2.2.14: its in-list preview is commented out.
+Thunderbird 162 has no setting for body previews or sender pictures in the
+message list. Both come from
+[Thunderbird-Modern-Cards](https://github.com/senortiago/Thunderbird-Modern-Cards):
+the add-on "Modern Cards View & Auto Profile Picture" 3.0.0 and the repo's
+`userChrome.css`, which draws the flat cards and date groups.
 
-Install: download `addon.xpi` from the latest release, then Add-ons and Themes >
-gear > Install Add-on From File. Without the GUI: with Thunderbird quit, copy it
-to `<profile>/extensions/message-excerpts-for-thunderbird@michael-markl.de.xpi`,
-set `user_pref("extensions.autoDisableScopes", 14);` in `prefs.js` for one
-start so it comes up enabled, then remove that line.
+- **Build:** the prebuilt xpi in the repo's `dist` did not match its `src` on
+  2026-12-23, so the installed xpi was zipped from `src`
+  (sha256 `cdc651a5bee1bdf14747cc19c2b20e3f7972d16c47ebb5e074979c8bd485bd9c`).
+- **Privacy:** the add-on is set to `privacyMode: strict`, so sender pictures
+  come from the address book or initials only and it looks nothing up online.
+  Seed this before the first start in
+  `<profile>/browser-extension-data/modern-cards-view@thunderbird.addon/storage.js`:
+  `{"SETTINGS_privacyMode":"strict"}`.
+- **Add-on safety prefs:** it is not on addons.thunderbird.net because it uses
+  an Experiment API, which gives it full access to Thunderbird. On every start
+  it sets `extensions.autoDisableScopes` 0, `extensions.startupScanScopes` 15,
+  `extensions.checkCompatibility` and `extensions.strictCompatibility` false,
+  and `extensions.getAddons.cache.enabled` false. So add-ons dropped into the
+  profile start enabled without asking, and version checks are off. Removing
+  the add-on and those lines from `prefs.js` restores the defaults.
+
+Install, with Thunderbird quit:
+
+1. Copy the xpi to `<profile>/extensions/modern-cards-view@thunderbird.addon.xpi`.
+2. Copy the repo's `userChrome.css` to `<profile>/chrome/userChrome.css`.
+3. Seed the privacy setting above.
+4. Set `user_pref("extensions.autoDisableScopes", 14);` in `prefs.js` for one
+   start so the add-on comes up enabled.
+
+Message Excerpts 0.2.0 was used before Modern Cards and is no longer installed.
+Quick Peek 2.2.14 shows hover popups only: its in-list preview is commented out.
+
+## Nextcloud calendars, to-do lists and contacts
+
+Thunderbird syncs with `https://nextcloud.viktorbarzin.me` as user `admin`,
+with its own app password "Thunderbird (Mac)": Vault
+`secret/nextcloud/thunderbird-mac`, Vaultwarden item
+"nextcloud.viktorbarzin.me (Thunderbird Mac app password)". His own Google calendar
+and Google contacts are not connected.
+
+| Kind | In Thunderbird |
+|---|---|
+| Event calendars | CalDAV: Personal (default), the three Google Calendar imports, Contact birthdays |
+| To-do lists | CalDAV: every Nextcloud task list |
+| Subscriptions | ICS by URL, because Nextcloud's subscribed calendars return no events over CalDAV |
+| Contacts | CardDAV: "Contacts" and "Google Contacts import" |
+
+Add them in Thunderbird with Calendar > New Calendar > On the Network, and
+Address Book > New CardDAV Address Book, using
+`https://nextcloud.viktorbarzin.me/remote.php/dav`.
+
+Thunderbird's first sync sends a burst of PROPFINDs with WebDAV headers. CrowdSec
+rule 920450 is switched off for that path (infra#321); without that exception
+the burst banned the home IP for 4 hours.
