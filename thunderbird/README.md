@@ -86,7 +86,14 @@ and Google contacts are not connected.
 | Event calendars | CalDAV: Personal (default), the three Google Calendar imports, Contact birthdays |
 | To-do lists | CalDAV: every Nextcloud task list |
 | Subscriptions | ICS by URL, because Nextcloud's subscribed calendars return no events over CalDAV |
-| Contacts | CardDAV: "Contacts" and "Google Contacts import" |
+| Contacts | CardDAV: "Contacts", the one address book for all contacts |
+
+Nextcloud "Contacts" is the one place contacts live. On 2026-12-23 it was
+filled from Google (98), iCloud (43, 4 of them already in Google or
+duplicated) and the old "Google Contacts import" book, 138 cards in all.
+The Google and iCloud copies were left as they were, as backups that no
+longer get updated. The iPhone saves new contacts to its Nextcloud CardDAV
+account, which is its default contacts account.
 
 Add them in Thunderbird with Calendar > New Calendar > On the Network, and
 Address Book > New CardDAV Address Book, using
