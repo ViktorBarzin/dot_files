@@ -1,0 +1,20 @@
+/*
+ * LiquidBird personal overrides.
+ *
+ * This file loads after the core theme. Keep local tweaks here so LiquidBird's
+ * core stylesheets can be updated without losing them.
+ */
+
+/* Modern Cards add-on (initials avatars, body previews) keeps a 3.5px account colour strip
+   plus a 6px gap in front of the sender. No account has a colour set, so the strip is
+   invisible but pushed the sender right of the subject. Hidden in the message cards. */
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .account-indicator {
+  display: none !important;
+}
+
+/* Thunderbird reserves a gap before the subject for the thread button even on rows without
+   replies, which leaves the subject a few pixels right of the sender. Same correction as
+   AndresGB1/thunderbird-modern-theme uses. */
+#threadTree[rows="thread-card"] .card-layout:not(.children) .thread-card-subject-container {
+  margin-inline-start: calc(-1 * var(--thread-card-content-gap)) !important;
+}

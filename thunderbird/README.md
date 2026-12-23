@@ -1,14 +1,14 @@
 # Thunderbird
 
-Settings for Thunderbird on the Mac: a light, rounded theme with a flat message
-list, plus calendars, to-do lists and contacts from Nextcloud. Thunderbird's own
-settings, one add-on and a third-party `userChrome.css` theme.
+Settings for Thunderbird on the Mac: a light, macOS-style theme with a flat
+message list, plus calendars, to-do lists and contacts from Nextcloud.
+Thunderbird's own settings, one add-on and a third-party `userChrome.css` theme.
 
 ## What it sets
 
 | Area | Setting |
 |---|---|
-| Theme | [thunderbird-modern-theme](https://github.com/AndresGB1/thunderbird-modern-theme), always light |
+| Theme | [LiquidBird](https://github.com/Medformatik/liquidbird) 0.1.1, always light; the modern theme is kept as an alternative |
 | Text | 13px, normal spacing |
 | Layout | Folders, message list, reading pane |
 | Message list | Flat cards, conversations, newest first, in Today/Yesterday groups |
@@ -38,20 +38,35 @@ The same result by hand: in the folder list's "..." menu, Folder Modes > Unified
 View > Toolbars > untick Spaces Toolbar; Settings > General > Language &
 Appearance for the font size and density.
 
-## Modern theme
+## LiquidBird theme (in use)
+
+The look comes from [LiquidBird](https://github.com/Medformatik/liquidbird)
+0.1.1, release zip sha256
+`fd72f96227b4afc8f503448bdd5edf5e5b8dda27a6ae15348d3aa3b266675b9d`. Its files
+are used as shipped. `looks/liquidbird/custom.css` here is LiquidBird's own
+place for local rules; it lines up the sender and subject next to the Modern
+Cards add-on.
+
+Install, with Thunderbird quit: copy the release's `chrome/` folder to
+`<profile>/chrome/`, then copy `looks/liquidbird/custom.css` over the one
+there.
+
+## Modern theme (alternative)
 
 The look comes from
 [thunderbird-modern-theme](https://github.com/AndresGB1/thunderbird-modern-theme)
 at commit `d102b8d97053b43aa5f074772f23be5767961910`: pill-shaped New Message,
 rounded search, coloured quick-filter icons, a star on each card. Its files are
-used as shipped; `chrome/userChrome.css` here loads it and adds the fixes for
-running it beside the Modern Cards add-on.
+used as shipped; `looks/modern-theme/userChrome.css` here loads it and adds the
+fixes for running it beside the Modern Cards add-on. On the Mac a ready copy of
+this look is in `<profile>/saved-looks/modern-theme/chrome`: with Thunderbird
+quit, swap it in for `<profile>/chrome`.
 
 Install, with Thunderbird quit:
 
 1. Copy the theme's `userChrome.css` to `<profile>/chrome/modern-theme/userChrome.css`.
 2. Copy the theme's `userContent.css` to `<profile>/chrome/userContent.css`.
-3. Copy `chrome/userChrome.css` from this folder to `<profile>/chrome/userChrome.css`.
+3. Copy `looks/modern-theme/userChrome.css` from this folder to `<profile>/chrome/userChrome.css`.
 
 The theme's own `user.js` sets two prefs that `user.js` here already has. Its
 optional Gmail add-ons and Conversations patch are not installed.
@@ -63,7 +78,7 @@ message list. Both come from the add-on "Modern Cards View & Auto Profile
 Picture" 3.0.0 in
 [Thunderbird-Modern-Cards](https://github.com/senortiago/Thunderbird-Modern-Cards).
 The repo's own `userChrome.css` was used until 2026-12-23 and is replaced by the
-modern theme above.
+themes above.
 
 - **Build:** the prebuilt xpi in the repo's `dist` did not match its `src` on
   2026-12-23, so the installed xpi was zipped from `src`
