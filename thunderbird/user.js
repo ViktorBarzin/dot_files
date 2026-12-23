@@ -1,0 +1,32 @@
+// Thunderbird look for Viktor's Mac: close to Apple Mail.
+// Built-in prefs only, no userChrome.css or add-ons.
+// Apply once: copy these lines into the profile's prefs.js while Thunderbird
+// is closed (or drop this file in as user.js, start Thunderbird once, then
+// delete user.js), so later changes made in Settings stick.
+// The folder list and the hidden spaces toolbar live in xulstore.json, not
+// in prefs; see README.md in this folder.
+
+// Theme follows macOS (dark or light).
+user_pref("extensions.activeThemeID", "default-theme@mozilla.org");
+
+// 13px text and normal spacing, the same as Apple Mail. 0=compact 1=normal 2=touch.
+user_pref("mail.uifontsize", 13);
+user_pref("mail.uidensity", 1);
+
+// Folders | message list | reading pane.
+user_pref("mail.pane_config.dynamic", 2);
+
+// Message list as cards. 0=cards 1=table.
+user_pref("mail.threadpane.listview", 0);
+
+// Conversations, newest first: threaded view, sort by date, descending.
+user_pref("mailnews.default_view_flags", 1);
+user_pref("mailnews.default_sort_type", 18);
+user_pref("mailnews.default_sort_order", 2);
+
+// Show senders by name only, not "Name <address>". 0=name+address 1=address 2=name.
+user_pref("mail.showCondensedAddresses", true);
+user_pref("mail.addressDisplayFormat", 2);
+
+// No Thunderbird welcome or donation page in the reading pane at start.
+user_pref("mailnews.start_page.enabled", false);
