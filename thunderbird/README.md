@@ -1,14 +1,14 @@
 # Thunderbird
 
-Settings for Thunderbird on the Mac: a flat, modern message list, plus
-calendars, to-do lists and contacts from Nextcloud. Thunderbird's own settings,
-one add-on and its `userChrome.css`.
+Settings for Thunderbird on the Mac: a light, rounded theme with a flat message
+list, plus calendars, to-do lists and contacts from Nextcloud. Thunderbird's own
+settings, one add-on and a third-party `userChrome.css` theme.
 
 ## What it sets
 
 | Area | Setting |
 |---|---|
-| Theme | Follows macOS |
+| Theme | [thunderbird-modern-theme](https://github.com/AndresGB1/thunderbird-modern-theme), always light |
 | Text | 13px, normal spacing |
 | Layout | Folders, message list, reading pane |
 | Message list | Flat cards, conversations, newest first, in Today/Yesterday groups |
@@ -38,13 +38,32 @@ The same result by hand: in the folder list's "..." menu, Folder Modes > Unified
 View > Toolbars > untick Spaces Toolbar; Settings > General > Language &
 Appearance for the font size and density.
 
+## Modern theme
+
+The look comes from
+[thunderbird-modern-theme](https://github.com/AndresGB1/thunderbird-modern-theme)
+at commit `d102b8d97053b43aa5f074772f23be5767961910`: pill-shaped New Message,
+rounded search, coloured quick-filter icons, a star on each card. Its files are
+used as shipped; `chrome/userChrome.css` here loads it and adds the fixes for
+running it beside the Modern Cards add-on.
+
+Install, with Thunderbird quit:
+
+1. Copy the theme's `userChrome.css` to `<profile>/chrome/modern-theme/userChrome.css`.
+2. Copy the theme's `userContent.css` to `<profile>/chrome/userContent.css`.
+3. Copy `chrome/userChrome.css` from this folder to `<profile>/chrome/userChrome.css`.
+
+The theme's own `user.js` sets two prefs that `user.js` here already has. Its
+optional Gmail add-ons and Conversations patch are not installed.
+
 ## Modern Cards add-on
 
 Thunderbird 162 has no setting for body previews or sender pictures in the
-message list. Both come from
-[Thunderbird-Modern-Cards](https://github.com/senortiago/Thunderbird-Modern-Cards):
-the add-on "Modern Cards View & Auto Profile Picture" 3.0.0 and the repo's
-`userChrome.css`, which draws the flat cards and date groups.
+message list. Both come from the add-on "Modern Cards View & Auto Profile
+Picture" 3.0.0 in
+[Thunderbird-Modern-Cards](https://github.com/senortiago/Thunderbird-Modern-Cards).
+The repo's own `userChrome.css` was used until 2026-12-23 and is replaced by the
+modern theme above.
 
 - **Build:** the prebuilt xpi in the repo's `dist` did not match its `src` on
   2026-12-23, so the installed xpi was zipped from `src`
@@ -65,9 +84,8 @@ the add-on "Modern Cards View & Auto Profile Picture" 3.0.0 and the repo's
 Install, with Thunderbird quit:
 
 1. Copy the xpi to `<profile>/extensions/modern-cards-view@thunderbird.addon.xpi`.
-2. Copy the repo's `userChrome.css` to `<profile>/chrome/userChrome.css`.
-3. Seed the privacy setting above.
-4. Set `user_pref("extensions.autoDisableScopes", 14);` in `prefs.js` for one
+2. Seed the privacy setting above.
+3. Set `user_pref("extensions.autoDisableScopes", 14);` in `prefs.js` for one
    start so the add-on comes up enabled.
 
 Message Excerpts 0.2.0 was used before Modern Cards and is no longer installed.

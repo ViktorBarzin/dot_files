@@ -6,8 +6,10 @@
 // The folder list and the hidden spaces toolbar live in xulstore.json, not
 // in prefs; see README.md in this folder.
 
-// Theme follows macOS (dark or light).
+// Built-in theme, always drawn light even when macOS is dark (Viktor's choice,
+// 2026-12-23, for the modern theme in chrome/). Remove the second line to follow macOS.
 user_pref("extensions.activeThemeID", "default-theme@mozilla.org");
+user_pref("ui.systemUsesDarkTheme", 0);
 
 // 13px text and normal spacing, the same as Apple Mail. 0=compact 1=normal 2=touch.
 user_pref("mail.uifontsize", 13);

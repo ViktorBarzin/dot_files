@@ -1,0 +1,20 @@
+/* Viktor's Thunderbird look: the "modern" theme (github.com/AndresGB1/thunderbird-modern-theme,
+   commit d102b8d, unmodified in modern-theme/) plus local fixes for running it beside the
+   Modern Cards add-on, which also lays out the message cards (avatars, previews). */
+@import url("modern-theme/userChrome.css");
+
+/* The theme puts its star and the Gmail "important" marker side by side in the left column.
+   Modern Cards narrows that column for its avatar, so both icons landed on the same spot.
+   The marker only does something with the theme's optional Gmail add-on, which is not
+   installed, so it is hidden and the star keeps the column. */
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .read-status-column::after {
+  display: none !important;
+}
+
+/* Modern Cards keeps a 3.5px account colour strip (plus 6px gap) in front of the sender. No
+   account has a colour set, so the strip was invisible but still pushed the sender right of
+   the subject. Hidden in the message cards, which lets the theme's own sender and subject
+   alignment work. */
+#threadTree[rows="thread-card"] .card-layout:not([data-properties~="dummy"]) .account-indicator {
+  display: none !important;
+}
