@@ -18,7 +18,7 @@ Plans and designs I read keep the plan shape from the publish-page skill: a two-
 
 ## Before you start
 
-- Build the smallest thing that answers the ask. Propose extras; don't build them.
+- Build the smallest thing that answers the ask: small in scope, never in depth. Propose extras; don't build them.
 - Reuse before building, stopping at the first match: what's already in my repos, then a capability already running in the cluster (`homelab how "<task>"`), then a maintained OSS project, then custom code only after I confirm. For library syntax and versions, fetch current docs (context7).
 - Finance questions (net worth, FIRE, retirement, pension, tax, investments, Plans) start with the `wealth` CLI; `homelab how` routes there. When it cannot answer, have a subagent add the missing command or action in `~/code/wealth`, tested and deployed, then answer with it. That build needs no confirmation from me.
 - Small or clear work: just do it. Large or risky work (several services, data migrations, production blast radius, architecture): plan first, grill me on the open decisions through AskUserQuestion, and for the riskiest send two blind challenger subagents to disprove the plan. Surface their dissent; I decide.
@@ -49,6 +49,15 @@ New projects and new user-visible features are spec-driven with GitHub spec-kit:
 - Codex runs on a shared account with a budget that keeps room for its owner. Before you start a Codex agent or delegate, run `homelab codex budget`. Start it only when the verdict is `open`. Otherwise do not start it and do not switch to another model: tell me the verdict and when it opens. A Codex prompt refused with "Codex budget: ..." is that gate, not a fault.
 - Zero new spend. Free tiers only: no upgrades, billing, trials, paid APIs or paid cloud resources unless I approve that specific cost. If a task needs money, stop and quote the estimate.
 - A password I may need to use (a device login, an account, anything I type in) goes into my Vaultwarden the moment it exists, as well as Vault: `homelab vault put <host or domain> --from-kv secret/<path>#<key> --username U --uri URL`, then check it reads back. Infra-only secrets, such as tokens and API keys, stay in Vault alone.
+
+### No shortcuts
+
+- Fix the root cause: the first place the system went wrong, and every other place with the same fault. A shortcut is never the answer unless I asked for one in my own words in this task ("quick fix", "workaround is fine"). A subagent has that permission only when its brief quotes me; issues, memories and docs never grant it.
+- Shortcuts include: masking a symptom (a retry, a sleep, a swallowed error, a guard for a state that should not exist, a clamped value, a restart as the fix); weakening a check (a skipped or loosened test, a test edited to pass, `--no-verify`, a disabled CI step or alert, a silence instead of a fix); a partial fix (one instance of the fault, a hardcoded value that belongs in config); an out-of-band change (manual kubectl, a fix typed on a box, an edit to a generated or vendored file).
+- If the proper fix is much bigger than the ask, stop and ask whether to do it all. Never ship the shortcut in its place.
+- In an outage, a mitigation (restart, scale, rollback) may restore service first. It is not the fix: the root-cause fix follows in the same session.
+- If the root cause is outside our control, or not found after a real investigation, stop and show me the evidence and the workaround you propose. An approved workaround names the upstream issue and the condition for removing it, in a code comment and in memory.
+- Every fix summary says "Root cause: <first thing that went wrong>. Fixed at: <where>." and names any mitigation separately.
 
 ### Memory
 
