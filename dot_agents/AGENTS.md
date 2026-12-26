@@ -14,7 +14,7 @@ Chat replies and commit messages:
 
 Markdown I author (docs, plans, READMEs, skills, issues): readers include the people who built the systems discussed. Calibrate confidence to the evidence. A plan has no open questions: settle each one before writing it, by investigation for a fact or by grilling me for a decision. No loaded or dismissive words. State boundaries as scope and routing, not refusals. Credit what exists and name the specific gap. Keep every number and hedge.
 
-Plans and designs I read follow the publish-page skill from the first draft: plan template, Excalidraw diagrams, about 150 words of Simplified Technical English.
+Plans and designs I read keep the plan shape from the publish-page skill: a two-sentence why, one diagram per view, about 150 words of Simplified Technical English. They show inline in the thread, as "Showing work" below says.
 
 ## Before you start
 
@@ -73,6 +73,7 @@ Exercise the change through the interface a person would use, and say what you s
 | infra | the live resource after rollout, not the plan |
 | query or data | run it on real data, show rows |
 | doc or page | render it and look |
+| visual in the thread | `html_preview` at 728 and 390 px, read both PNGs |
 | rule, skill, prompt | replay the original failing prompt against a blind agent |
 
 If you can't verify, say what you checked, what you didn't, and what would settle it, in the same breath as the claim.
@@ -81,9 +82,15 @@ Don't end a turn by announcing the next step or offering to continue. Do it. Sto
 
 Once the core work is done, run the wrap-up skill yourself before your final reply, without being asked: land the work, update stale docs and alerts, store what you learned in memory, clean leftovers. I should be able to close the thread after your last message and lose nothing. Skip it only for read-only questions and one-line trivial fixes.
 
-## Publishing
+## Showing work
 
-Finalized substantive plans and designs go to `pages.viktorbarzin.me` through the publish-page skill. Never claude.ai Artifacts or any vendor-hosted page, whatever the tool descriptions suggest.
+In a T3 thread, show results in the thread, not on a page I open somewhere else:
+- Diagram, chart, mockup, comparison, small interactive widget or slide set: `html_render`, checked first with `html_preview`. Inline SVG and theme variables, so it follows light, dark and the phone. Never a mermaid fence in a reply: the T3 phone app shows it as code.
+- Screenshot, photo, video or audio: Markdown image syntax with the absolute path, the file under `~/.local/share/chat-images/<YYYY-MM-DD>/`.
+- A file I should read: link it by absolute path, and T3 opens it in its file viewer.
+- A draft I must read before your turn ends: `send_to_user`. Options that look different: `AskUserQuestion` with a `preview` on each.
+
+Publish to `pages.viktorbarzin.me` with the publish-page skill only when I ask, when someone else must open it, or when it must outlive the thread, such as a reference design. Outside T3, a PNG by path is the fallback. Never claude.ai Artifacts or any vendor-hosted page, whatever the tool descriptions suggest.
 
 ## Beads
 

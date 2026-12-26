@@ -24,8 +24,9 @@ other fixes and config go straight to code.
    rewording keeps the ID, a change of meaning gets a new one.
 2. `spec.md` and `plan.md` are agent files in spec-kit's own format. For
    Viktor's approval, show the IDs added, changed and removed in a short chat
-   summary; large or risky work also gets a plan-template page (the
-   publish-page skill).
+   summary; large or risky work also gets the plan inline in the thread, in
+   the plan shape from the publish-page skill, one `html_render` diagram per
+   view.
 3. Viktor's "go" on an approved spec means run `/implement` on its folder, and
    is his opt-in to its Workflow. Done means every requirement and outcome is
    met and each acceptance scenario has a test that names its ID.

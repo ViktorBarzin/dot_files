@@ -1,19 +1,21 @@
 ---
 name: publish-page
-description: Write and publish plans, specs and design docs as pages at pages.viktorbarzin.me, or re-publish one that changed. Use from the first draft of any plan or design Viktor will read, when a substantive design doc is final, when a grilling session ends in one, or when Viktor asks to publish a doc.
+description: Publish a doc, deck or visual as a page at pages.viktorbarzin.me, or re-publish one that changed; also holds the plan shape every plan uses. Use when Viktor asks to publish, when someone else must open the page, or when it must outlive the thread. In a T3 thread, plans and visuals show inline with html_render, and this skill gives only their shape.
 argument-hint: "<path/to/doc.md> [draft|approved|executing|done]"
 ---
 
 # Publish a page
 
-What to publish: finalized, substantive plans, specs and designs, from a
-grilling session or written directly, and any doc Viktor asks for. Not research
-output, brainstorming, progress snapshots or throwaway notes, and never a
-sensitive personal or financial analysis (those stay in chat). Re-publish when
-the doc materially changes: a revision, a status change, progress worth seeing.
+What to publish: a doc or visual Viktor asks to publish, one someone else must
+open, or one that must outlive the thread, such as a reference design. In a T3
+thread everything else shows inline: `html_render` for diagrams, charts, decks
+and widgets, images and video by absolute path (AGENTS.md, "Showing work"). A
+plan shown inline still uses the shape in "Plans" below, with each diagram
+drawn as inline SVG instead of an Excalidraw block. Never publish research
+output, brainstorming, progress snapshots, throwaway notes or a sensitive
+personal or financial analysis. Re-publish when the doc materially changes.
 Hand Viktor the URL; it is part of the deliverable. Publish here only, never to
-claude.ai Artifacts or another vendor-hosted page: 3D viewers, decks, charts and
-other interactive work belong here too (see "Visual and interactive work").
+claude.ai Artifacts or another vendor-hosted page.
 
 The markdown stays canonical wherever it lives (any repo — infra docs/plans, a
 project repo). Publishing renders a snapshot into `~/code/pages`, a clone of the
@@ -108,8 +110,8 @@ absolute `/assets/...`.
 
 ## Visual and interactive work (since 2026-11-12)
 
-Everything an Artifact used to carry goes here instead, through
-`homelab pages publish` (any user, own Space; `--shared` for the team):
+When a deck, chart or other interactive work must be published, it goes here
+through `homelab pages publish` (any user, own Space; `--shared` for the team):
 
 | What | Publish | Notes |
 |---|---|---|
