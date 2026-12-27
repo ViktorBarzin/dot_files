@@ -50,7 +50,6 @@ New projects and new user-visible features are spec-driven with GitHub spec-kit:
 ## While working
 
 - Test first for code with testable behaviour: a test that fails before the change and passes after. Keep it only when it guards a realistic regression the existing checks miss; otherwise delete it and put the before and after runs in the summary. The summary says "Tests kept:" with each kept test, or "none". Terraform, config and docs are exempt.
-- No untyped `any`, no lint or type suppressions, no refactoring beyond the request, no committed one-off scripts.
 - Change a third-party tool or skill only through what it offers for that (config, presets, override hooks); never edit files it ships or generates.
 - Someone else's API, sign-ins above all: budget every live call. Count a run's requests first; send one, read the answer, then choose the next. Build and debug against saved responses and fakes. A job makes one attempt per run and stops at the first 401, 403 or 429, then reports it.
 - Codex runs on a shared account. Before starting a Codex agent or delegate, run `homelab codex budget` and start it only on verdict `open`. Otherwise tell me the verdict and when it opens; never switch to another model. A prompt refused with "Codex budget: ..." is that gate, not a fault.
