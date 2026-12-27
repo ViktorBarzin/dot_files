@@ -80,8 +80,8 @@ What it does, so you can read its result:
   only on in-scope CRITICAL and MAJOR bugs.
 - A reviewer, gate, triage or fixer that returns nothing or an invalid result
   fails the run. A thrown run is not clean: land nothing and fix or rerun it.
-- Past `maxRounds` (default 3) it keeps fixing bugs while their count shrinks,
-  up to twice the cap. A diff that grows past twice round 1's size and 200
+- Past `maxRounds` (default 3) it keeps fixing bugs on its own, up to twice
+  the cap. A diff that grows past twice round 1's size and 200
   lines more stops it as scope creep.
 
 It returns `{converged, reason, rounds, history, open, decisions, nits,

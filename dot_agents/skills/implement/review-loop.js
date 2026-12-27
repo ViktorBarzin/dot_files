@@ -15,8 +15,10 @@ export const meta = {
 //   never converged: cloud spec 002 ran 11 rounds, basket reviewers re-read 117k lines a round.
 // - Unit tests run every round; the end-to-end suite runs once, before landing.
 // - An agent that returns nothing or an invalid result fails the run. It is never "no findings".
-// - Past the round cap, plain bugs keep getting fixed while their count shrinks. Design choices
+// - Past the round cap, plain bugs keep getting fixed, up to twice the cap. Design choices
 //   are never fixed by agents: they come back in `decisions` for the caller to ask about.
+//   (A first version stopped at the cap once bugs stopped shrinking; three reviewers
+//   reporting one bug looked like growth and stopped a run with one bug left.)
 
 const a = args || {}
 if (!a.ask || !Array.isArray(a.repos) || !a.repos.length) throw new Error('args: {ask, repos: [{path, base, unit?, e2e?}]}')
@@ -44,7 +46,8 @@ const REVIEW = { type: 'object', required: ['reviewed', 'verdicts', 'findings'],
 const TRIAGED = { type: 'object', required: ['findings'], properties: { findings: { type: 'array', items: {
   type: 'object', required: ['index', 'severity', 'inScope', 'kind'], properties: {
     index: { type: 'integer', description: 'position in the raw list' }, severity: { enum: ['CRITICAL', 'MAJOR', 'NIT'] },
-    inScope: { type: 'boolean' }, kind: { enum: ['bug', 'design'] }, why: { type: 'string' } } } } } }
+    inScope: { type: 'boolean' }, kind: { enum: ['bug', 'design'] }, why: { type: 'string' },
+    duplicateOf: { type: ['integer', 'null'], description: 'index of an earlier raw finding about the same defect' } } } } } }
 const FIXED = { type: 'object', required: ['fixed', 'disputed'], properties: {
   fixed: { type: 'array', items: { type: 'string' } },
   disputed: { type: 'array', items: { type: 'object', required: ['id', 'reason'], properties: { id: { type: 'string' }, reason: { type: 'string' } } } } } }
@@ -124,7 +127,8 @@ function reviewBrief(lens, round, cps, prev, carried) {
 function triage(round, raw, cps) {
   return must(`triage:r${round}`, label => agent(
     `${ASK}\nYou triage review round ${round}. Check each raw finding against the code (worktrees: ${a.repos.map(r => r.path).join(', ')}) ` +
-    `and set its final severity, scope and kind. Return one entry per raw finding, by index.\n` +
+    `and set its final severity, scope and kind. Return one entry per raw finding, by index. ` +
+    `When two reviewers report the same defect, set duplicateOf on the later one to the earlier one's index.\n` +
     `- Rare edge cases, hypothetical futures and a bare "add a test" are NITs whatever their label.\n` +
     `- In scope: the ask, or a defect this change introduced. Out of scope: a pre-existing issue, an extra feature, a refactor nobody asked for.\n` +
     `- kind "design": a choice between valid behaviours that the ask and the context do not settle, which only the user can make. ` +
@@ -189,7 +193,7 @@ for (let round = 1; ; round++) {
   })
   const raw = reviews.flatMap(r => r.findings.map(f => ({ ...f, lens: r.lens })))
   const triaged = raw.length ? (await triage(round, raw, cps)).findings : []
-  triaged.forEach((t, n) => {
+  triaged.filter(t => t.duplicateOf == null).forEach((t, n) => {
     const f = { ...raw[t.index], severity: t.severity, kind: t.kind, why: t.why, id: `r${round}-${n + 1}` }
     if (!t.inScope) outOfScope.push(f)
     else if (t.severity === 'NIT') nits.push(f)
@@ -215,9 +219,8 @@ for (let round = 1; ; round++) {
     open = e2eFailures
   }
 
-  // Past the cap, keep going only while the open bugs shrink, and never past twice the cap.
-  const before = history.length > 1 ? history[history.length - 2].open : Infinity
-  if (round >= HARD_CAP || (round >= MAX && open.length >= before)) {
+  // Past the cap, keep fixing bugs on our own, up to twice the cap.
+  if (round >= HARD_CAP) {
     return { converged: false, reason: 'cap', rounds: round, history, open, decisions, nits, outOfScope }
   }
 
