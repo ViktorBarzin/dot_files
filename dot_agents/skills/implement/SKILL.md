@@ -32,7 +32,7 @@ work needs.
 |---|---|---|
 | Research | 1 for an obvious one-file change, 3 or more across services | Read the callers, the blast radius, the existing patterns, the failure modes. Return the file partition for the next phase. |
 | Implement | one per disjoint file set | Write the code. `/tdd` at agreed seams, red before green. |
-| Review | exactly 3, in parallel | Code, interface, bugs. Section 3. |
+| Review | the `review-loop` Workflow | Section 3. |
 
 Implementers share one worktree, so **their file sets must not overlap**. The
 research phase returns the partition and the script asserts it is disjoint
@@ -45,105 +45,61 @@ Sketch, not gospel:
 export const meta = {
   name: 'implement-<topic>',
   description: '<what this builds>',
-  phases: [{ title: 'Research' }, { title: 'Implement' }, { title: 'Review' }],
+  phases: [{ title: 'Research' }, { title: 'Implement' }],
 }
 
 const plan = await agent(RESEARCH_BRIEF, { phase: 'Research', schema: PLAN_SCHEMA })
+await parallel(plan.partition.map(p => () =>
+  agent(implementBrief(p), { label: `impl:${p.owner}`, phase: 'Implement' })))
 
-let round = 0, findings = [], open = [], baseSize = 0, checkpoint = null
-do {
-  round++
-  await parallel(plan.partition.map(p => () =>
-    agent(implementBrief(p, open), { label: `impl:${p.owner}`, phase: 'Implement' })))
-
-  if (round === 1 && plan.filesTouched === 1 && plan.linesChanged < 20) break  // §4
-
-  // one small agent: `git add -A && git write-tree` (the checkpoint) and the diff size
-  const { size, tree } = await agent(MEASURE_BRIEF, { phase: 'Review', schema: MEASURE })
-  if (round === 1) baseSize = size
-  else if (size > 2 * baseSize && size - baseSize > 200) break  // §3 growth stop
-
-  const brief = round === 1 ? FULL_REVIEW : followUpReview(open, checkpoint)  // §3 rounds 2+
-  checkpoint = tree
-  const raw = (await parallel(REVIEWERS.map(r => () =>
-    agent(brief(r), { label: `review:${r}`, phase: 'Review', schema: FINDINGS })))).flatMap(x => x.findings)
-
-  findings = (await agent(triageBrief(raw), { label: 'triage', phase: 'Review', schema: FINDINGS })).findings
-  open = findings.filter(f => f.inScope && (f.severity === 'CRITICAL' || f.severity === 'MAJOR'))
-} while (open.length && round < 3)
-
-return { round, open, nits: findings.filter(f => f.severity === 'NIT'),
-         outOfScope: findings.filter(f => !f.inScope) }
+return await workflow('review-loop', {
+  ask: ASK,                       // the user's words, verbatim
+  context: '<spec paths, where things live, constraints>',
+  repos: [{ path: WORKTREE, base: 'origin/master',
+            unit: '<lint, types and unit tests of the touched packages>',
+            e2e: '<the slow suite: kind, playwright; omit if none>' }],
+})
 ```
 
 ## 3. The review loop
 
-Three reviewers run in parallel, `code`, `interface` and `bugs`:
+The loop is the saved Workflow `review-loop` (`review-loop.js` beside this
+file). Call it; never write your own review loop. Hand it the ask verbatim,
+one entry per worktree, and two test commands: `unit` runs every round,
+`e2e` runs once when a round comes back clean. Put a slow or heavy command
+under `flock` when other sessions share the machine. A one-file change under
+20 lines skips review on its own (`reason: 'small'`).
 
-1. **Code.** Run the bundled `/code-review` skill. Correctness, reuse, simplification, efficiency.
-2. **Interface.** Whatever a human touches. A UI change: drive the real page and screenshot it. A CLI: the flags, help text, error messages, output shape. A library: the public API. Infra: what an operator sees when it breaks.
-3. **Bugs and improvements.** Edge cases, failure modes, data assumptions, concurrency, anything the first two missed.
+What it does, so you can read its result:
 
-Every brief carries the user's original ask and these rules:
+- Round 1 reviews the whole change. Later rounds review only the change since
+  the previous round's checkpoint, plus the findings still open. Full
+  re-reviews never converged: one spec ran 11 rounds.
+- Three reviewers (code, interface, bugs) and the unit tests run in parallel.
+  One triage agent sets each finding's severity, scope and kind. Fixers act
+  only on in-scope CRITICAL and MAJOR bugs.
+- A reviewer, gate, triage or fixer that returns nothing or an invalid result
+  fails the run. A thrown run is not clean: land nothing and fix or rerun it.
+- Past `maxRounds` (default 3) it keeps fixing bugs while their count shrinks,
+  up to twice the cap. A diff that grows past twice round 1's size and 200
+  lines more stops it as scope creep.
 
-- Every finding has a severity of **CRITICAL**, **MAJOR** or **NIT**, plus a
-  file, a line, and a concrete failure scenario: inputs or state, then the
-  wrong output. A finding with no failure scenario is a NIT.
-- Flag code, guards and tests the change does not need, saying whether to
-  delete, trim or fold them. Favor the smallest fix.
-- Ask for a test only by naming the realistic regression it catches and why
-  the existing checks miss it.
+It returns `{converged, reason, rounds, history, open, decisions, nits,
+outOfScope}`. Then:
 
-**Round 1** reviews the whole diff. **Rounds 2 and 3** are follow-ups: each
-reviewer gets its open findings with what the implementers fixed or disputed,
-plus the change since the previous round (`git add -A && git diff --cached
-<checkpoint tree>`), marks each old finding `resolved` or `still open`, and
-raises new findings only on that changed code; a serious bug it sees
-elsewhere goes in marked out of scope, for the summary. A fresh full review each round
-keeps finding new things and never converges; our runs went 20, 8, then 10
-open findings.
+- `decisions` are design choices the ask does not settle; agents never pick
+  one. Ask Viktor about these, and only these, in one AskUserQuestion, then
+  run the loop again with his answers in `context`.
+- `converged: false` with only bugs open means the loop stalled: land
+  nothing, keep the worktree, and report `history` (size and open count per
+  round) with what is still open.
+- `outOfScope` and `nits` go in the summary as plain lists; an out-of-scope
+  CRITICAL or MAJOR leads it. Do not file them anywhere unless asked.
 
-**Triage** is one agent per round, holding the ask, every raw finding and the
-code. It checks each finding against the code and sets the final severity and
-scope:
+## 4. Evidence, before you say it works
 
-- Rare edge cases, hypothetical futures and a bare "add a test" are NITs
-  whatever their label.
-- **In scope** is the ask, or a defect the change itself introduced. **Out of
-  scope** is a pre-existing issue, an extra feature, or a refactor nobody
-  asked for.
-
-Implementers act only on in-scope CRITICAL and MAJOR findings. Out-of-scope
-ones go in the summary as a list for the user, however severe; a CRITICAL or
-MAJOR one leads the summary. Exit when a round leaves no in-scope CRITICAL and
-no in-scope MAJOR.
-
-**Growth stop.** Record the diff size (`git diff --shortstat`, lines added
-plus removed) after round 1. A later round whose diff is both more than
-double round 1's and more than 200 lines larger is scope creep: stop, land
-nothing, keep the worktree for the user's call, and report the size per round
-and the findings that drove the growth. Reviewers acting on every finding is
-how a 581-line change grows into 61,000 lines.
-
-**Cap at 3 rounds.** Still open after round 3: stop, land nothing, and report
-what survived plus what each round changed. A loop that has not converged in
-three passes is disagreeing about intent, which is the user's call, not the
-agents'.
-
-On the final round the implementers fix the NITs that are a line or two. The
-rest go in the summary as a plain list. Do not file them anywhere unless the
-user asks.
-
-## 4. The small-change exception
-
-After the implement phase, sum what actually changed. **One file and fewer than
-20 lines: skip the review loop** and go straight to verification. Measure the
-real `git diff --stat`; never predict the size beforehand.
-
-## 5. Evidence, before you say it works
-
-The interface reviewer produces this every round, and you produce it once more
-after the loop converges. A green test suite is not this.
+You produce this after the loop converges, whatever the interface reviewer
+looked at. A green test suite is not this.
 
 | changed | evidence |
 |---|---|
@@ -160,7 +116,7 @@ Waiting is part of the check: `homelab deploy wait`, `homelab ci watch`,
 No instrument exists for part of it? Say so in the same breath as the claim:
 what you checked, what you did not, and what would settle it.
 
-## 6. Land it
+## 5. Land it
 
 ```sh
 homelab work land --verify-cmd "<the repo's test command>"

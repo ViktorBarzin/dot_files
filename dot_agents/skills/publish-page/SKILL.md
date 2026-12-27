@@ -58,7 +58,10 @@ absolute `/assets/...`.
    - Writes `<date>-<slug>.html` (date from the source filename when it starts
      `YYYY-MM-DD-`, else today) + regenerates the target dir's `index.html`.
    - `--status`: `draft` | `approved` | `executing` | `done`. Pick what's true
-     *now*.
+     *now*. A plan written from decisions Viktor confirmed in a grilling
+     session is `approved`: publish it, hand him the URL and start executing
+     in the same turn. Never follow it with "shall I build it?" or "approve
+     it?"; `draft` is for a plan whose decisions he has not confirmed.
 
 4. **Look at it before you commit** (execution.md §4 — a rendered page is not
    verified by having been rendered). `pages.viktorbarzin.me` is owner-gated and

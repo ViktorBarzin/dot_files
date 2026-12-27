@@ -22,13 +22,16 @@ other fixes and config go straight to code.
    the ID alone says what the rule is about; the `topic-ids` presets set this
    by replacing two sections of spec-kit's template. IDs are permanent: a
    rewording keeps the ID, a change of meaning gets a new one.
-2. `spec.md` and `plan.md` are agent files in spec-kit's own format. For
-   Viktor's approval, show the IDs added, changed and removed in a short chat
-   summary; large or risky work also gets the plan inline in the thread, in
-   the plan shape from the publish-page skill, one `html_render` diagram per
-   view.
-3. Viktor's "go" on an approved spec means run `/implement` on its folder, and
-   is his opt-in to its Workflow. Done means every requirement and outcome is
+2. `spec.md` and `plan.md` are agent files in spec-kit's own format. Viktor's
+   yes to the grilling's closing confirmation approves them. Show the IDs
+   added, changed and removed in a short chat summary; large or risky work
+   also gets the plan inline in the thread, in the plan shape from the
+   publish-page skill, one `html_render` diagram per view. Do not follow it
+   with "shall I build it?". Ask only about a decision that writing the spec
+   raised and the grilling did not settle, as a grilling question.
+3. When Viktor asked for the work to be built, that closing yes is his "go".
+   In a later session, "go" on an approved spec does the same. "Go" means run
+   `/implement` on its folder, and is his opt-in to its Workflow. Done means every requirement and outcome is
    met and each acceptance scenario has a test that names its ID.
 4. What the build teaches goes back into `spec.md` in the same commit. A
    non-obvious reason goes in an ADR that cites the IDs; the spec holds the

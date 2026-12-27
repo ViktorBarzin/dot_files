@@ -6,7 +6,7 @@
 # plugin lists and caches). chezmoi writing them first made the store's
 # restore keep the stale copy, which the ingest then stored as the newest
 # (rebuild drill, 2026-11-11). So on the devvm chezmoi keeps only the links:
-# CLAUDE.md and the skill links. ~/.codex holds links alone already. (Not
+# CLAUDE.md, the skill links and the saved Workflow links. ~/.codex holds links alone already. (Not
 # .claude/**: that pattern also matches .claude itself, and the excludes below
 # cannot bring its children back.)
 # The memory MCP's other two pieces stay off it too, and so does the old
@@ -15,6 +15,7 @@
 .claude/*
 !.claude/CLAUDE.md
 !.claude/skills
+!.claude/workflows
 .mcp.json
 .local/bin/claude-memory-mcp-wrapper
 .local/bin/vault-token-renew.sh
