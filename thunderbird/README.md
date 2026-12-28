@@ -159,18 +159,21 @@ Chosen 2026-12-28 from three mocks (calm cards, two panes, trimmed table).
 - Favorites are the unified Unread, Inbox, Sent, Archives and Trash. The
   favorite flag is `0x80000000` in each folder's `flags` in `folderCache.json`
   (in the UI: right-click a folder, Favorite Folder).
-- Unread is a saved search in `virtualFolders.dat`, over the same inboxes as
-  the unified Inbox:
+- Unread is a saved search in `virtualFolders.dat` over every folder of every
+  account:
 
   ```
   uri=mailbox://nobody@smart%20mailboxes/Unread
-  scope=<the unified Inbox's scope line>
+  scope=*
   terms=AND (status,isn't,read)
   searchOnline=false
   ```
 
   The operator is `isn't` with an apostrophe, as in Thunderbird's own
   `mailViews.dat`. `isnt` parses as no match and the folder stays empty.
+  `scope=*` is the scope Thunderbird gives its tag folders: it searches all
+  folders except Trash, Junk, the outbox and other saved searches, and it
+  picks up folders created later (`DBViewWrapper.sys.mjs`).
 
 ## me@, spam@ and replying from any address
 
