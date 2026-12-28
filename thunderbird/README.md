@@ -12,7 +12,7 @@ Thunderbird's own settings, one add-on and a third-party `userChrome.css` theme.
 | Text | 13px, normal spacing |
 | Layout | Folders, message list, reading pane |
 | Message list | Flat cards, conversations, newest first, in Today/Yesterday groups |
-| Folder list | Unified folders for all accounts at the top, then each account, collapsed |
+| Folder list | Favorite Folders: Unread, Inbox, Sent, Archives, Trash (all unified), then All Folders with each account folded |
 | Senders | Name only, with a picture from the address book or initials |
 | Previews | First lines of each message on the card (add-on below) |
 | Calendar, tasks, contacts | Nextcloud only (section below) |
@@ -104,8 +104,40 @@ Install, with Thunderbird quit:
 3. Set `user_pref("extensions.autoDisableScopes", 14);` in `prefs.js` for one
    start so the add-on comes up enabled.
 
+**Installed build (since 2026-12-28):** the branch `fix-preview-charset-html`
+of the fork `ViktorBarzin/Thunderbird-Modern-Cards`, zipped from `src/`
+(sha256 starts `fa74c3ffcefd2df8`). It fixes the body previews: each MIME
+part decoded with its own charset (Windows-1252 apostrophes showed as U+FFFD),
+the HTML part preferred and converted with Thunderbird's own converter, link
+addresses and table leftovers removed. Upstream pull request:
+https://github.com/senortiago/Thunderbird-Modern-Cards/pull/1. Once it is
+merged and released, install the upstream build again. The original 3.0.0 xpi
+is in the profile under `backup-2026-12-28/`.
+
 Message Excerpts 0.2.0 was used before Modern Cards and is no longer installed.
 Quick Peek 2.2.14 shows hover popups only: its in-list preview is commented out.
+
+## Calm cards layout and the Unread folder
+
+Chosen 2026-12-28 from three mocks (calm cards, two panes, trimmed table).
+
+- Cards view: `user_pref("mail.threadpane.listview", 0);` (1 is the table).
+- Folder pane modes `favorite,all` (xulstore `folderTree.mode`), with
+  `open.favorite` = `["mailbox://nobody@smart%20mailboxes"]` and `open.all`
+  empty in `folderTree.json`, so the short list is unfolded and the accounts
+  are folded.
+- Favorites are the unified Unread, Inbox, Sent, Archives and Trash. The
+  favorite flag is `0x80000000` in each folder's `flags` in `folderCache.json`
+  (in the UI: right-click a folder, Favorite Folder).
+- Unread is a saved search in `virtualFolders.dat`, over the same inboxes as
+  the unified Inbox:
+
+  ```
+  uri=mailbox://nobody@smart%20mailboxes/Unread
+  scope=<the unified Inbox's scope line>
+  terms=AND (status,isnt,read)
+  searchOnline=false
+  ```
 
 ## me@, spam@ and replying from any address
 
