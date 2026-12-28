@@ -80,9 +80,9 @@ What it does, so you can read its result:
   only on in-scope CRITICAL and MAJOR bugs.
 - A reviewer, gate, triage or fixer that returns nothing or an invalid result
   fails the run. A thrown run is not clean: land nothing and fix or rerun it.
-- Past `maxRounds` (default 3) it keeps fixing bugs on its own, up to twice
-  the cap. A diff that grows past twice round 1's size and 200
-  lines more stops it as scope creep.
+- It runs at most 3 review rounds, a hard cap; `maxRounds` can only lower
+  it. A diff that grows past twice round 1's size and 200 lines more stops
+  it as scope creep.
 
 It returns `{converged, reason, rounds, history, open, decisions, nits,
 outOfScope}`. Then:
@@ -92,7 +92,9 @@ outOfScope}`. Then:
   run the loop again with his answers in `context`.
 - `converged: false` with only bugs open means the loop stalled: land
   nothing, keep the worktree, and report `history` (size and open count per
-  round) with what is still open.
+  round) with what is still open. Never offer Viktor more rounds as an
+  option: the cap is his rule (2026-12-28), and extensions he took on
+  that offer ran spec 002 to 11 rounds.
 - `outOfScope` and `nits` go in the summary as plain lists; an out-of-scope
   CRITICAL or MAJOR leads it. Do not file them anywhere unless asked.
 

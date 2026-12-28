@@ -15,16 +15,15 @@ export const meta = {
 //   never converged: cloud spec 002 ran 11 rounds, basket reviewers re-read 117k lines a round.
 // - Unit tests run every round; the end-to-end suite runs once, before landing.
 // - An agent that returns nothing or an invalid result fails the run. It is never "no findings".
-// - Past the round cap, plain bugs keep getting fixed, up to twice the cap. Design choices
-//   are never fixed by agents: they come back in `decisions` for the caller to ask about.
-//   (A first version stopped at the cap once bugs stopped shrinking; three reviewers
-//   reporting one bug looked like growth and stopped a run with one bug left.)
+// - At most 3 review rounds, a hard cap (Viktor, 2026-12-28): a run still open after round 3
+//   stops and lands nothing. maxRounds can only lower it. Design choices are never fixed by
+//   agents: they come back in `decisions` for the caller to ask about. (An earlier version
+//   kept fixing bugs to twice the cap; spec 002 ran 11 rounds when extensions stacked up.)
 
 const a = args || {}
 if (!a.ask || !Array.isArray(a.repos) || !a.repos.length) throw new Error('args: {ask, repos: [{path, base, unit?, e2e?}]}')
 for (const r of a.repos) if (!/^\/[\w./-]+$/.test(r.path || '') || !/^[\w./-]+$/.test(r.base || '')) throw new Error(`bad repo ${JSON.stringify(r)}: path is absolute, base is a ref`)
-const MAX = a.maxRounds || 3
-const HARD_CAP = 2 * MAX
+const MAX = Math.min(a.maxRounds || 3, 3)
 const ASK = `The user's ask, verbatim:\n${a.ask}\n${a.context ? `\nContext:\n${a.context}\n` : ''}`
 
 const SHA = { type: 'string', pattern: '^[0-9a-f]{40}$' }
@@ -220,8 +219,8 @@ for (let round = 1; ; round++) {
     open = e2eFailures
   }
 
-  // Past the cap, keep fixing bugs on our own, up to twice the cap.
-  if (round >= HARD_CAP) {
+  // The cap is hard: findings still open after the last round go back to the caller.
+  if (round >= MAX) {
     return { converged: false, reason: 'cap', rounds: round, history, open, decisions, nits, outOfScope }
   }
 
