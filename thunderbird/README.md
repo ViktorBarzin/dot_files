@@ -106,12 +106,17 @@ Install, with Thunderbird quit:
 
 **Installed build (since 2026-12-28):** the fork
 `ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with three branches
-merged, zipped from `src/` (sha256 starts `4ca1aa17c75f4dfd`).
+merged, zipped from `src/` (sha256 starts `9c929f449e8a4307`).
 
-`summary-row-click` makes each whole message in a thread summary (shown when
-a collapsed thread is selected) open that message in the reading pane.
-Thunderbird only listens on the sender name there; a click elsewhere on the
-message is passed to it. Right-clicks and text selection are left alone.
+`thread-side-panel` puts the thread beside the open message. Selecting a
+collapsed thread shows Thunderbird's summary of its messages; a click anywhere
+on one of them (Thunderbird itself only listens on the sender name) opens it,
+and the summary stays on the left of the message, with the open message
+highlighted. So the list, the thread and the message are visible together.
+The selection stays on that one message, so toolbars, keys and menus act on
+the message shown; the summary's own Archive, Delete and star buttons act on
+the selection too, so they are hidden in this layout. A message outside a
+multi-message thread opens in the usual two panels.
 
 `respect-threaded-view` keeps threads in folders set to View > Sort >
 Threaded (upstream pull request
