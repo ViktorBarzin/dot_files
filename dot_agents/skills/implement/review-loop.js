@@ -48,9 +48,10 @@ const TRIAGED = { type: 'object', required: ['findings'], properties: { findings
     index: { type: 'integer', description: 'position in the raw list' }, severity: { enum: ['CRITICAL', 'MAJOR', 'NIT'] },
     inScope: { type: 'boolean' }, kind: { enum: ['bug', 'design'] }, why: { type: 'string' },
     duplicateOf: { type: ['integer', 'null'], description: 'index of an earlier raw finding about the same defect' } } } } } }
-const FIXED = { type: 'object', required: ['fixed', 'disputed'], properties: {
-  fixed: { type: 'array', items: { type: 'string', pattern: '^r[0-9]+-[a-z0-9-]+$' }, description: 'the bare ids of the findings you fixed, exactly as given (r1-6), with no other text' },
-  disputed: { type: 'array', items: { type: 'object', required: ['id', 'reason'], properties: { id: { type: 'string' }, reason: { type: 'string' } } } } } }
+// Ids are an enum of the group's own, so a fixer cannot answer with prose where an id belongs.
+const fixedSchema = ids => ({ type: 'object', required: ['fixed', 'disputed'], properties: {
+  fixed: { type: 'array', items: { type: 'object', required: ['id', 'note'], properties: { id: { enum: ids }, note: { type: 'string' } } } },
+  disputed: { type: 'array', items: { type: 'object', required: ['id', 'reason'], properties: { id: { enum: ids }, reason: { type: 'string' } } } } } })
 
 // An agent that dies (null) or returns something that fails `check` gets one retry, then the run fails.
 async function must(label, run, check) {
@@ -151,10 +152,10 @@ function fix(round, group, i) {
   return must(`fix:r${round}:${i + 1}`, label => agent(
     `${ASK}\nFix these review findings in the worktrees (${a.repos.map(r => r.path).join(', ')}). Other fixers own other files at the same time, ` +
     `so edit only the files named here unless a fix cannot work without another one; then say so in the dispute. ` +
-    `Make the smallest change that removes each failure scenario. Dispute a finding, with the reason, when it is wrong. Do not commit.\n\n` +
+    `Make the smallest change that removes each failure scenario. Dispute a finding, with the reason, when it is wrong. Answer every finding by its id. Do not commit.\n\n` +
     group.map(f => `- ${f.id} [${f.severity}] ${f.file}:${f.line} ${f.problem}\n  Scenario: ${f.scenario}`).join('\n'),
-    { label, phase: 'Fix', schema: FIXED }),
-    res => ids.every(id => res.fixed.includes(id) || res.disputed.some(d => d.id === id)) ? null : 'a finding is neither fixed nor disputed')
+    { label, phase: 'Fix', schema: fixedSchema(ids) }),
+    res => ids.every(id => res.fixed.some(f => f.id === id) || res.disputed.some(d => d.id === id)) ? null : 'a finding is neither fixed nor disputed')
 }
 
 const history = []
