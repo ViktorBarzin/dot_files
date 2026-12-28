@@ -49,7 +49,7 @@ const TRIAGED = { type: 'object', required: ['findings'], properties: { findings
     inScope: { type: 'boolean' }, kind: { enum: ['bug', 'design'] }, why: { type: 'string' },
     duplicateOf: { type: ['integer', 'null'], description: 'index of an earlier raw finding about the same defect' } } } } } }
 const FIXED = { type: 'object', required: ['fixed', 'disputed'], properties: {
-  fixed: { type: 'array', items: { type: 'string' } },
+  fixed: { type: 'array', items: { type: 'string', pattern: '^r[0-9]+-[a-z0-9-]+$' }, description: 'the bare ids of the findings you fixed, exactly as given (r1-6), with no other text' },
   disputed: { type: 'array', items: { type: 'object', required: ['id', 'reason'], properties: { id: { type: 'string' }, reason: { type: 'string' } } } } } }
 
 // An agent that dies (null) or returns something that fails `check` gets one retry, then the run fails.
