@@ -8,7 +8,7 @@ Thunderbird's own settings, one add-on and a third-party `userChrome.css` theme.
 
 | Area | Setting |
 |---|---|
-| Theme | [LiquidBird](https://github.com/Medformatik/liquidbird) 0.1.1, always light; the modern theme is kept as an alternative |
+| Theme | [LiquidBird](https://github.com/Medformatik/liquidbird) 0.1.1, following the macOS light or dark setting; the modern theme is kept as an alternative |
 | Text | 13px, normal spacing |
 | Layout | Folders, message list, reading pane |
 | Message list | Flat cards, conversations, newest first, in Today/Yesterday groups |
@@ -135,9 +135,12 @@ Chosen 2026-12-28 from three mocks (calm cards, two panes, trimmed table).
   ```
   uri=mailbox://nobody@smart%20mailboxes/Unread
   scope=<the unified Inbox's scope line>
-  terms=AND (status,isnt,read)
+  terms=AND (status,isn't,read)
   searchOnline=false
   ```
+
+  The operator is `isn't` with an apostrophe, as in Thunderbird's own
+  `mailViews.dat`. `isnt` parses as no match and the folder stays empty.
 
 ## me@, spam@ and replying from any address
 
