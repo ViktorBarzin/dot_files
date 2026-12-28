@@ -17,6 +17,7 @@ Thunderbird's own settings, one add-on and a third-party `userChrome.css` theme.
 | Previews | First lines of each message on the card (add-on below) |
 | Calendar, tasks, contacts | Nextcloud only (section below) |
 | Clutter | Spaces toolbar, start page and Today pane hidden in the mail view |
+| Mail accounts | me@viktorbarzin.me and Gmail; spam@ is read through me@'s shared folders (section below) |
 
 `user.js` holds the prefs. The folder list and the spaces toolbar are window
 state in `xulstore.json`, so they are set by hand below.
@@ -105,6 +106,30 @@ Install, with Thunderbird quit:
 
 Message Excerpts 0.2.0 was used before Modern Cards and is no longer installed.
 Quick Peek 2.2.14 shows hover popups only: its in-list preview is commented out.
+
+## me@, spam@ and replying from any address
+
+spam@ (the catch-all) is not a Thunderbird account. The mail server gives me@
+full rights on spam@'s Inbox, Junk and Archive, which show under me@ in
+`shared/spam@viktorbarzin.me`. The unified Inbox includes that shared Inbox:
+its scope in `virtualFolders.dat` (`mailbox://nobody@smart%20mailboxes/Inbox`)
+lists `imap://me%40viktorbarzin.me@mail.viktorbarzin.me/shared/spam@viktorbarzin.me`.
+The server lets me@ send as any @viktorbarzin.me address.
+
+me@'s identity replies from the address a message was sent to:
+
+```
+user_pref("mail.identity.id1.catchAll", true);
+user_pref("mail.identity.id1.catchAllHint", "*@viktorbarzin.me");
+user_pref("mail.compose.catchAllHeaders", "x-original-to, to, cc");
+```
+
+The third line matters. Thunderbird's default header list starts with
+`delivered-to`, and the mail server writes `Delivered-To: spam@viktorbarzin.me`
+on every catch-all message, so with the default every reply would go out from
+spam@. In the UI the first two are Account Settings, me@, Manage Identities,
+Edit, "Reply from this identity when delivery headers match". The third has no
+UI; set it in the Config Editor.
 
 ## Nextcloud calendars, to-do lists and contacts
 
