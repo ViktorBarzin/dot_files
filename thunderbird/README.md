@@ -117,6 +117,22 @@ is in the profile under `backup-2026-12-28/`.
 Message Excerpts 0.2.0 was used before Modern Cards and is no longer installed.
 Quick Peek 2.2.14 shows hover popups only: its in-list preview is commented out.
 
+## Sender check, unsubscribe link and Send Later (2026-12-28)
+
+- **DKIM Verifier 6.4.1** (`dkim_verifier@pl`, MIT, from addons.thunderbird.net,
+  sha256 `c3d36e5ac854986868f98acdcf9719191d6f184ff941b14f53c3f011eadafcda`).
+  Set to read the mail server's `Authentication-Results` header and do no DNS
+  lookups of its own: seed `<profile>/browser-extension-data/dkim_verifier@pl/storage.js`
+  with `{"dkim.enable":false,"arh.read":true}` before its first start. The mail
+  server writes that header since 2026-12-28 (rspamd, infra
+  `stacks/mailserver`); Gmail writes its own.
+- **Unsubscribe link** in the message header:
+  `user_pref("mailnews.headers.showListUnsubscribe", true);`
+- **Send Later** runs on the mail server, not in Thunderbird: start the subject
+  with a time (`2026-12-29 09:00 Europe/Sofia Hi`, `tomorrow 09:00 London Hi`,
+  `in 2h Hi`), save as a draft and move it into me@'s `Send Later` folder.
+  Details: infra `docs/architecture/mailserver.md`, "Send later".
+
 ## Calm cards layout and the Unread folder
 
 Chosen 2026-12-28 from three mocks (calm cards, two panes, trimmed table).
