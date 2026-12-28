@@ -105,11 +105,17 @@ Install, with Thunderbird quit:
    start so the add-on comes up enabled.
 
 **Installed build (since 2026-12-28):** the fork
-`ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with two branches
-merged, zipped from `src/` (sha256 starts `d43eaaa81196e0f9`).
+`ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with three branches
+merged, zipped from `src/` (sha256 starts `4ca1aa17c75f4dfd`).
+
+`summary-row-click` makes each whole message in a thread summary (shown when
+a collapsed thread is selected) open that message in the reading pane.
+Thunderbird only listens on the sender name there; a click elsewhere on the
+message is passed to it. Right-clicks and text selection are left alone.
 
 `respect-threaded-view` keeps threads in folders set to View > Sort >
-Threaded. Upstream forces its "Today / Last Week" date groups on every folder
+Threaded (upstream pull request
+https://github.com/senortiago/Thunderbird-Modern-Cards/pull/2). Upstream forces its "Today / Last Week" date groups on every folder
 sorted by date and on the folder open at startup, so the Threaded choice was
 undone on the next view rebuild. Other folders are grouped by date as before.
 
