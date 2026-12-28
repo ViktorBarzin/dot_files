@@ -87,8 +87,10 @@ function gate(kind, r, round) {
   return must(`${kind}:r${round}:${r.path.split('/').pop()}`, label => agent(
     `In ${r.path}, run this ${kind === 'e2e' ? 'end-to-end' : 'unit'} test command once and report what happened:\n\n` +
     '```sh\n' + cmd + '\n```\n\n' +
-    `Run it in the foreground with the Bash timeout at 600000 ms. If it can run longer, start it with run_in_background and wait ` +
-    `with a Monitor until-loop on its exit; never a sleep-and-tail loop. Do not edit any file or re-run to get a pass. ` +
+    `Run it in the foreground with the Bash timeout at 600000 ms, with its output and exit code also written to a log file. ` +
+    `If it is moved to the background (it can run longer, or a build gate queues it), wait for its exit with repeated ` +
+    `foreground Bash calls of \`timeout 55 bash -c 'until <it has exited>; do sleep 5; done'\` (a guard refuses waits over 60 s), ` +
+    `as many as it takes. Never end your turn before it exits: your final answer is the result. Do not edit any file or re-run to get a pass. ` +
     `Return command exactly as given, the real exit code, one line per failing test or check, and the last 40 lines.`,
     { label, phase: kind === 'e2e' ? 'End-to-end' : 'Review', schema: GATE }),
     res => res.command.trim() !== cmd.trim() ? 'ran a different command' : res.exitCode !== 0 && !res.failures.length ? 'failed with no failure listed' : null)
