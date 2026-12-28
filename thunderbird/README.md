@@ -106,13 +106,17 @@ Install, with Thunderbird quit:
 
 **Installed build (since 2026-12-28):** the fork
 `ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with three branches
-merged, zipped from `src/` (sha256 starts `9c929f449e8a4307`).
+merged, zipped from `src/` (sha256 starts `0d296a125f3fb533`).
 
 `thread-side-panel` puts the thread beside the open message. Selecting a
 collapsed thread shows Thunderbird's summary of its messages; a click anywhere
 on one of them (Thunderbird itself only listens on the sender name) opens it,
 and the summary stays on the left of the message, with the open message
 highlighted. So the list, the thread and the message are visible together.
+In the vertical layout the list is capped at 400px while the thread is open
+(Thunderbird pins the list's width on the element, so a `max-inline-size`
+cap is the only stylesheet rule that can narrow it), the thread gets 480px
+and the message the rest; closing the thread restores the list's width.
 The selection stays on that one message, so toolbars, keys and menus act on
 the message shown; the summary's own Archive, Delete and star buttons act on
 the selection too, so they are hidden in this layout. A message outside a
