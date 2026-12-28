@@ -133,6 +133,20 @@ Quick Peek 2.2.14 shows hover popups only: its in-list preview is commented out.
   `in 2h Hi`), save as a draft and move it into me@'s `Send Later` folder.
   Details: infra `docs/architecture/mailserver.md`, "Send later".
 
+## Archive key
+
+The A key files me@ mail into `Archive`, the folder the iPhone and the mail
+server's filters use, as one folder with no yearly subfolders:
+
+```
+user_pref("mail.identity.id1.archive_folder", "imap://me%40viktorbarzin.me@mail.viktorbarzin.me/Archive");
+user_pref("mail.identity.id1.archive_granularity", 0);
+```
+
+Thunderbird's default is `Archives/<year>`, which split archived mail in two
+until 2026-12-28. The unified Archives folder's scope in `virtualFolders.dat`
+lists me@'s `Archive`.
+
 ## Calm cards layout and the Unread folder
 
 Chosen 2026-12-28 from three mocks (calm cards, two panes, trimmed table).
