@@ -104,9 +104,16 @@ Install, with Thunderbird quit:
 3. Set `user_pref("extensions.autoDisableScopes", 14);` in `prefs.js` for one
    start so the add-on comes up enabled.
 
-**Installed build (since 2026-12-28):** the branch `fix-preview-charset-html`
-of the fork `ViktorBarzin/Thunderbird-Modern-Cards`, zipped from `src/`
-(sha256 starts `fa74c3ffcefd2df8`). It fixes the body previews: each MIME
+**Installed build (since 2026-12-28):** the fork
+`ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with two branches
+merged, zipped from `src/` (sha256 starts `d43eaaa81196e0f9`).
+
+`respect-threaded-view` keeps threads in folders set to View > Sort >
+Threaded. Upstream forces its "Today / Last Week" date groups on every folder
+sorted by date and on the folder open at startup, so the Threaded choice was
+undone on the next view rebuild. Other folders are grouped by date as before.
+
+`fix-preview-charset-html` fixes the body previews: each MIME
 part decoded with its own charset (Windows-1252 apostrophes showed as U+FFFD),
 the HTML part preferred and converted with Thunderbird's own converter, link
 addresses and table leftovers removed. Upstream pull request:
@@ -160,7 +167,10 @@ Chosen 2026-12-28 from three mocks (calm cards, two panes, trimmed table).
   favorite flag is `0x80000000` in each folder's `flags` in `folderCache.json`
   (in the UI: right-click a folder, Favorite Folder).
 - Unread is a saved search in `virtualFolders.dat` over every folder of every
-  account:
+  account, shown as threads: unread messages of one conversation are one card
+  with a reply count. The view setting is `viewFlags` 1 (threaded, collapsed)
+  in `Mail/smart mailboxes/Unread.msf`, or View > Sort > Threaded; it needs
+  the `respect-threaded-view` build of Modern Cards below. The saved search:
 
   ```
   uri=mailbox://nobody@smart%20mailboxes/Unread
