@@ -106,7 +106,7 @@ Install, with Thunderbird quit:
 
 **Installed build (since 2026-12-28):** the fork
 `ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with three branches
-merged, zipped from `src/` (sha256 starts `0d296a125f3fb533`).
+merged, zipped from `src/` (sha256 starts `9c8aa78505970e41`).
 
 `thread-side-panel` puts the thread beside the open message. Selecting a
 collapsed thread shows Thunderbird's summary of its messages; a click anywhere
@@ -120,7 +120,10 @@ and the message the rest; closing the thread restores the list's width.
 The selection stays on that one message, so toolbars, keys and menus act on
 the message shown; the summary's own Archive, Delete and star buttons act on
 the selection too, so they are hidden in this layout. A message outside a
-multi-message thread opens in the usual two panels.
+multi-message conversation opens in the usual two panels. In folders grouped
+by date the conversation comes from the folder's database, because there the
+view's "thread" is the whole date group. Upstream pull request
+https://github.com/senortiago/Thunderbird-Modern-Cards/pull/3.
 
 `respect-threaded-view` keeps threads in folders set to View > Sort >
 Threaded (upstream pull request
