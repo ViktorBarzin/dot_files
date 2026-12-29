@@ -48,7 +48,9 @@ are used as shipped. `looks/liquidbird/custom.css` here is LiquidBird's own
 place for local rules; it lines up the sender and subject next to the Modern
 Cards add-on, and fills the folder under the pointer with the accent colour
 while messages are dragged (Thunderbird's own drop-target highlight is faint
-under LiquidBird).
+under LiquidBird; the same rules are LiquidBird pull request
+https://github.com/Medformatik/liquidbird/pull/8, so they can go once a
+release ships them).
 
 Install, with Thunderbird quit: copy the release's `chrome/` folder to
 `<profile>/chrome/`, then copy `looks/liquidbird/custom.css` over the one
@@ -108,7 +110,7 @@ Install, with Thunderbird quit:
 
 **Installed build (since 2026-12-28):** the fork
 `ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with four branches
-merged, zipped from `src/` (sha256 starts `79743bdc273696b7`).
+merged, zipped from `src/` (sha256 starts `9168f4be8a556b41`).
 
 `thread-side-panel` puts the thread beside the open message. Selecting a
 collapsed thread shows Thunderbird's summary of its messages; a click anywhere
@@ -129,7 +131,8 @@ view hides, such as a read reply in Unread; clicking one opens it beside the
 thread and leaves nothing selected in the list. Upstream pull request
 https://github.com/senortiago/Thunderbird-Modern-Cards/pull/3.
 
-`folder-label` (fork only) puts a small pill before the date on each card
+`folder-label` (upstream pull request
+https://github.com/senortiago/Thunderbird-Modern-Cards/pull/4) puts a small pill before the date on each card
 in views that span several folders (Unread, the unified folders, saved
 searches), naming the folder: blue for an Inbox, red for Junk, grey for any
 other folder. Another account's folders get its short name first ("Gmail
