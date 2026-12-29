@@ -77,7 +77,7 @@ Exercise the change through the interface a person would use, and say what you s
 
 | changed | check it by |
 |---|---|
-| UI | drive the real URL, screenshot to a path you own, read the screenshot |
+| UI or any visual change (web, desktop app, phone) | screenshot the same views before the first edit and after the change, read both, show the pair in your reply and put it in the PR |
 | phone or Safari behaviour | `homelab ios shot` on the real iPhone; desktop Chrome does not count |
 | CLI or `homelab` verb | run the built binary against the live stack, paste the output |
 | infra | the live resource after rollout, not the plan |
@@ -88,6 +88,8 @@ Exercise the change through the interface a person would use, and say what you s
 
 Check your own work in the Playwright MCP; for a page behind Authentik, load a session first with `homelab browser as <user> --format playwright`. Use `homelab browser run` only when headless is demonstrably blocked by bot detection. When I ask for browser work in T3, use T3's preview tools (`profileId: "default"` when the page needs my logins) and close tabs you opened.
 
-If you can't verify, say what you checked, what you didn't, and what would settle it, in the same breath as the claim.
+A visual change is unverified until I have seen its before and after screenshots; measurements, DOM checks and tests do not replace them. A wrong shot (blank, nothing selected, wrong state) is a broken capture: fix the setup and take it again. Perf-only work needs no screenshots. Before a screenshot leaves the thread (PR, issue, page), blur personal data such as names, addresses, message text and account numbers (`convert in.png -region WxH+X+Y -blur 0x8 out.png`, repeating `-region ... -blur 0x8` per area) and read the blurred file back.
+
+If you can't verify, say what you checked, what you didn't, and what would settle it, in the same breath as the claim. A screenshot you could retake is not "can't verify".
 
 Once the core work is done, run the wrap-up skill before your final reply, unasked: land the work, update stale docs and alerts, store what you learned in memory, clean leftovers. I should be able to close the thread after your last message and lose nothing. Skip it only for read-only questions and one-line trivial fixes.
