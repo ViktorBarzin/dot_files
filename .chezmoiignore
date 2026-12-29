@@ -73,6 +73,12 @@
 .config/systemd/user/default.target.wants/lobby-local.service
 {{ end }}
 
+# ~/.bash_profile is the devvm's: it keeps agent-paste off in bash login
+# shells there. The Mac keeps its own.
+{{ if eq .chezmoi.os "darwin" }}
+.bash_profile
+{{ end }}
+
 # The Mac's LaunchAgents belong to the Mac alone.
 {{ if ne .chezmoi.os "darwin" }}
 Library

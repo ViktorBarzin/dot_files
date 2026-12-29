@@ -1,0 +1,12 @@
+# ~/.bash_profile - bash login shells read this file and skip ~/.profile.
+# Agent shells start from one: Claude Code snapshots a `bash -l` on this box.
+
+# agent-paste is off on this box, as in ~/.zshenv. The Mac side appends its hook
+# line to the end of this file, so set the hook's guard before that line runs.
+# A loaded hook defines ssh() calling _agent_paste_ssh_wrapper, and Claude
+# Code's snapshot keeps no function whose name starts with "_", so every agent
+# ssh failed with "command not found".
+AGENT_PASTE_SHELL_HOOK_LOADED=local-v1
+
+# The rest of the login setup, which also reads ~/.bashrc.
+[ -f "$HOME/.profile" ] && . "$HOME/.profile"
