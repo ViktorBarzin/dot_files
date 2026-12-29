@@ -46,7 +46,9 @@ The look comes from [LiquidBird](https://github.com/Medformatik/liquidbird)
 `fd72f96227b4afc8f503448bdd5edf5e5b8dda27a6ae15348d3aa3b266675b9d`. Its files
 are used as shipped. `looks/liquidbird/custom.css` here is LiquidBird's own
 place for local rules; it lines up the sender and subject next to the Modern
-Cards add-on.
+Cards add-on, and fills the folder under the pointer with the accent colour
+while messages are dragged (Thunderbird's own drop-target highlight is faint
+under LiquidBird).
 
 Install, with Thunderbird quit: copy the release's `chrome/` folder to
 `<profile>/chrome/`, then copy `looks/liquidbird/custom.css` over the one

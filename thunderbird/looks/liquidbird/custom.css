@@ -18,3 +18,27 @@
 #threadTree[rows="thread-card"] .card-layout:not(.children) .thread-card-subject-container {
   margin-inline-start: calc(-1 * var(--thread-card-content-gap)) !important;
 }
+
+/* While dragging messages or folders, Thunderbird marks the folder under the pointer
+   with li.drop-target. Its own highlight is faint under LiquidBird, so show the target
+   like the focused folder: accent fill, a soft ring and a bold name. The current
+   folder turns grey while the drag starts in the message list, so blue is the target. */
+#folderTree li.drop-target > .container {
+  background: var(--lb-accent) !important;
+  color: var(--lb-accent-text) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lb-accent) 45%, transparent) !important;
+}
+
+#folderTree li.drop-target > .container :is(.name, .folder-size, .twisty-icon, .status-icon, .unread-count) {
+  color: var(--lb-accent-text) !important;
+}
+
+#folderTree li.drop-target > .container > .name {
+  font-weight: 650 !important;
+}
+
+/* LiquidBird paints folder icons in the accent colour, which vanishes on the accent fill. */
+#folderTree li.drop-target > .container > .icon {
+  color: var(--lb-accent-text) !important;
+}
