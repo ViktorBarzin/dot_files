@@ -105,8 +105,8 @@ Install, with Thunderbird quit:
    start so the add-on comes up enabled.
 
 **Installed build (since 2026-12-28):** the fork
-`ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with three branches
-merged, zipped from `src/` (sha256 starts `f1aeca78f384c68b`).
+`ViktorBarzin/Thunderbird-Modern-Cards`, upstream `main` with four branches
+merged, zipped from `src/` (sha256 starts `79743bdc273696b7`).
 
 `thread-side-panel` puts the thread beside the open message. Selecting a
 collapsed thread shows Thunderbird's summary of its messages; a click anywhere
@@ -126,6 +126,12 @@ view's "thread" is the whole date group. That conversation can include messages 
 view hides, such as a read reply in Unread; clicking one opens it beside the
 thread and leaves nothing selected in the list. Upstream pull request
 https://github.com/senortiago/Thunderbird-Modern-Cards/pull/3.
+
+`folder-label` (fork only) puts a small pill before the date on each card
+in views that span several folders (Unread, the unified folders, saved
+searches), naming the folder: blue for an Inbox, red for Junk, grey for any
+other folder. Another account's folders get its short name first ("Gmail
+Inbox"), and folders of the shared spam@ mailbox get "spam@" ("spam@ Inbox").
 
 `respect-threaded-view` keeps threads in folders set to View > Sort >
 Threaded (upstream pull request
