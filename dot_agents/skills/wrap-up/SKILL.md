@@ -137,7 +137,7 @@ WRAP-UP DECISIONS
   Docs to update (staged with the commit): <paths + what changes | "none">
   Move out → /tmp/wrap-up-<date>/:
     <file>
-  Stop processes (by recorded PID / task id): <list | "none">   Unrecorded, left running: <list | "none">
+  Stop processes and containers (by recorded PID / task id / name): <list | "none">   Unrecorded, left running: <list | "none">
   Clean leftovers: <worktree + branch | "none">   Report-only leftovers: <... | "none">
   Leave untracked (drift):
     <file>
@@ -163,7 +163,12 @@ leftovers you can't attribute. Then run Phase 3 to the end.
 3. **Stop what this session started:** background shells and Monitors
    (`TaskStop` with the id the launch returned), port-forwards, dev servers,
    tunnels, watchers and temp databases, each by the PID or task id recorded
-   when it started. A process with no recorded handle stays running and goes
+   when it started. Containers count too, by the name they were started
+   with: `devpg stop <name>` for each `devpg start`, `docker compose stop
+   <service>` for each service this session brought up, `docker rm -f
+   <name>` for each `docker run`. A test database left running holds RAM the
+   page cache needs, and on the devvm every page-cache miss is a read from
+   the shared disk. A process with no recorded handle stays running and goes
    in the report: matching by port, process name or pattern can hit another
    session's work on this shared box.
 4. **Update docs** flagged by the Phase 1 docs sweep — project docs
