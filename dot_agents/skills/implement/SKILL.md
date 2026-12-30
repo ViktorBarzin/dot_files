@@ -130,6 +130,19 @@ watches CI. Pass `--verify-cmd` unless the repo root has a `go.mod`. CI green
 means a pipeline *containing* your commit went green, so check ancestry: a busy
 repo cancels your pipeline when the next push lands.
 
+Inside a Workflow that lands branches (a build pool, a loop over tasks), land
+with the saved `land` workflow, never with a land agent on the session model:
+
+```js
+const r = await workflow('land', { worktree, topic, verifyCmd, context })
+// r.outcome: landed | ci-pending | conflict | verify-failed | ci-failed | not-landed
+```
+
+A small agent starts `homelab work land --json` and waits for it; a fixer agent
+runs only on a conflict or a failed check, then it lands again (2 fixes at
+most). Spend judgement after the land, such as live checks, only where the task
+names them.
+
 Close with three lines: what changed, the evidence, the CI result.
 
 ## Versioning
